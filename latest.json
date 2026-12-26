@@ -1,0 +1,7269 @@
+{
+  "schema_version": "dynamic70-public-v3",
+  "strategy": {
+    "name": "DYNAMIC70_PARTIAL_V1",
+    "config_sha256": "23716df62977b2d4a89830ed6958b3637bc6dc6d77f318bd3ec8a398eb9c1131",
+    "rules": {
+      "name": "DYNAMIC70_PARTIAL_V1",
+      "history_start": "1999-03-10",
+      "initial_model_usd": 100000.0,
+      "transaction_cost": 0.0005,
+      "model_slippage": 0.0,
+      "total_risk_cap": 0.7,
+      "spy_cap": 0.7,
+      "qqq_cap": 0.2,
+      "spy_drawdowns": [
+        0.18,
+        0.46,
+        0.54
+      ],
+      "spy_tranches": [
+        0.2,
+        0.25,
+        0.25
+      ],
+      "spy_exit_anchor_gain": 0.13,
+      "qqq_drawdowns": [
+        0.11,
+        0.82
+      ],
+      "qqq_l1_tranche": 0.2,
+      "qqq_trail_activation": 0.35,
+      "qqq_trail_drop": 0.075,
+      "qqq_recovery_sessions": 1260,
+      "tie_priority": "SPY_FIRST"
+    },
+    "portfolio_model": {
+      "spy_weight": 0.0,
+      "qqq_weight": 0.22612334415038202,
+      "safe_weight": 0.773876655849618,
+      "risk_weight": 0.22612334415038202,
+      "note": "70% and 20% are NEW-ALLOCATION caps. Market gains may lift marked-to-market weights above those caps without forced rebalancing."
+    },
+    "spy": {
+      "adjusted_close": 740.22998046875,
+      "running_peak": 776.5582275390625,
+      "drawdown": -0.04678109867619051,
+      "episode_anchor": null,
+      "episode_base_model_usd": null,
+      "tranche_status": [
+        0,
+        0,
+        0
+      ],
+      "exit_level": null,
+      "position_active": false
+    },
+    "qqq": {
+      "adjusted_close": 680.8400268554688,
+      "signal_peak": 629.9713134765625,
+      "episode_anchor": 629.9713134765625,
+      "drawdown": 0.08074766626782082,
+      "episode_base_model_usd": 716572.1889747008,
+      "tranche_status": [
+        2,
+        0
+      ],
+      "strategy_avg_cost_adjusted": 565.4635066992456,
+      "trail_active": false,
+      "trail_peak_adjusted": null,
+      "trail_stop_adjusted": null,
+      "trail_activation_adjusted": 763.3757340439817,
+      "holding_sessions": 187,
+      "recovery_exit_eligible": false,
+      "position_active": true
+    }
+  },
+  "market": {
+    "session_date": "2026-12-24",
+    "signal_mode": "FINAL_CLOSE",
+    "signal_finality": "FINAL",
+    "execution_timing": "CLOSE_SIGNAL_NEXT_NYSE_OPEN",
+    "raw_close": {
+      "SPY": 740.22998046875,
+      "QQQ": 680.8400268554688
+    }
+  },
+  "signals": {
+    "today_raw": [],
+    "next_open_plan": [],
+    "current": [
+      {
+        "asset": "SPY",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": -0.04678109867619051,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.18,
+        "distance_to_buy_pct_points": 0.13321890132380948,
+        "reason": "현재 BUY/SELL 조건 없음 - 기존 보유분은 유지",
+        "strategy_reference_label": "SPY Running Peak 대비",
+        "strategy_reference_value": -0.04678109867619051,
+        "strategy_reference_price": 776.5582275390625,
+        "next_condition_label": "다음 BUY L1: Running Peak 대비 -18%",
+        "persistent": true,
+        "last_strategy_event": "SELL",
+        "last_strategy_event_raw": "SPY_EXIT",
+        "last_strategy_event_date": "2025-10-28",
+        "last_strategy_event_is_today": false
+      },
+      {
+        "asset": "QQQ",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": 0.08074766626782082,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.82,
+        "distance_to_buy_pct_points": 0.9007476662678208,
+        "reason": "현재 BUY/SELL 조건 없음 - 기존 보유분은 유지",
+        "strategy_reference_label": "QQQ episode 기준 Peak 대비",
+        "strategy_reference_value": 0.08074766626782082,
+        "strategy_reference_price": 629.9713134765625,
+        "next_condition_label": "다음 특수 BUY: episode 기준 Peak 대비 -82% (Deep Signal)",
+        "persistent": true,
+        "last_strategy_event": "BUY",
+        "last_strategy_event_raw": "QQQ_BUY_L1",
+        "last_strategy_event_date": "2026-03-27",
+        "last_strategy_event_is_today": false
+      }
+    ],
+    "market_current": [
+      {
+        "asset": "SPY",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": -0.04678109867619051,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.18,
+        "distance_to_buy_pct_points": 0.13321890132380948,
+        "reason": "SPY adjusted-close ATH drawdown does not meet any BUY threshold",
+        "next_condition_label": "L1: ATH 대비 -18%",
+        "strategy_reference_label": "누적 최고 수정종가(ATH)",
+        "strategy_reference_price": 776.5582275390625,
+        "strategy_reference_date": "2026-10-06",
+        "current_price_adjusted": 740.22998046875,
+        "strategy_reference_value": -0.04678109867619051,
+        "persistent": true,
+        "scope": "MARKET_PRICE_ONLY",
+        "sell_status": "REQUIRES_ACTUAL_POSITION_CONTEXT"
+      },
+      {
+        "asset": "QQQ",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": -0.10219278131279386,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.11,
+        "distance_to_buy_pct_points": 0.007807218687206144,
+        "reason": "QQQ adjusted-close ATH drawdown does not meet any BUY threshold",
+        "next_condition_label": "L1: ATH 대비 -11%",
+        "strategy_reference_label": "누적 최고 수정종가(ATH)",
+        "strategy_reference_price": 758.3365478515625,
+        "strategy_reference_date": "2026-10-06",
+        "current_price_adjusted": 680.8400268554688,
+        "strategy_reference_value": -0.10219278131279386,
+        "persistent": true,
+        "scope": "MARKET_PRICE_ONLY",
+        "sell_status": "REQUIRES_ACTUAL_POSITION_CONTEXT"
+      }
+    ],
+    "historical_model_current": [
+      {
+        "asset": "SPY",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": -0.04678109867619051,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.18,
+        "distance_to_buy_pct_points": 0.13321890132380948,
+        "reason": "현재 BUY/SELL 조건 없음 - 기존 보유분은 유지",
+        "strategy_reference_label": "SPY Running Peak 대비",
+        "strategy_reference_value": -0.04678109867619051,
+        "strategy_reference_price": 776.5582275390625,
+        "next_condition_label": "다음 BUY L1: Running Peak 대비 -18%",
+        "persistent": true,
+        "last_strategy_event": "SELL",
+        "last_strategy_event_raw": "SPY_EXIT",
+        "last_strategy_event_date": "2025-10-28",
+        "last_strategy_event_is_today": false
+      },
+      {
+        "asset": "QQQ",
+        "signal": "HOLD",
+        "raw_signal": "HOLD",
+        "level": null,
+        "target_pct": null,
+        "current_drawdown": 0.08074766626782082,
+        "trigger_drawdown": null,
+        "next_buy_drawdown": -0.82,
+        "distance_to_buy_pct_points": 0.9007476662678208,
+        "reason": "현재 BUY/SELL 조건 없음 - 기존 보유분은 유지",
+        "strategy_reference_label": "QQQ episode 기준 Peak 대비",
+        "strategy_reference_value": 0.08074766626782082,
+        "strategy_reference_price": 629.9713134765625,
+        "next_condition_label": "다음 특수 BUY: episode 기준 Peak 대비 -82% (Deep Signal)",
+        "persistent": true,
+        "last_strategy_event": "BUY",
+        "last_strategy_event_raw": "QQQ_BUY_L1",
+        "last_strategy_event_date": "2026-03-27",
+        "last_strategy_event_is_today": false
+      }
+    ],
+    "signal_note": "market_current = independent ATH BUY/HOLD market zone; current = legacy app compatibility (historical model); historical_model_current = legacy replay, reference only; actual SPY/QQQ SELL requires real entry data and is not inferred from model fills"
+  },
+  "market_reference": {
+    "purpose": "REFERENCE_AND_ADJUSTED_ATH_BUY_BASIS",
+    "drawdown_definition": "RAW reference: current raw close / running raw-close high - 1; live BUY: adjusted close / adjusted-close ATH - 1",
+    "SPY": {
+      "reference_basis": "RUNNING_RAW_CLOSE_HIGH",
+      "reference_label": "종가 기준 최고점",
+      "current_close": 740.22998046875,
+      "current_adjusted_close": 740.22998046875,
+      "running_high_close": 779.0900268554688,
+      "running_high_date": "2026-10-06",
+      "drawdown_from_running_high": -0.049878762462874926,
+      "strategy_price_basis": "ADJUSTED_CLOSE_ATH",
+      "running_high_adjusted_close": 776.5582275390625,
+      "running_high_adjusted_date": "2026-10-06",
+      "drawdown_from_adjusted_high": -0.04678109867619051,
+      "ath_steps_adjusted": [
+        {
+          "date": "1999-03-10",
+          "adjusted_ath": 79.63070678710938
+        },
+        {
+          "date": "1999-03-11",
+          "adjusted_ath": 80.51673889160156
+        },
+        {
+          "date": "1999-03-15",
+          "adjusted_ath": 80.8827133178711
+        },
+        {
+          "date": "1999-03-18",
+          "adjusted_ath": 81.5184097290039
+        },
+        {
+          "date": "1999-04-05",
+          "adjusted_ath": 81.81269073486328
+        },
+        {
+          "date": "1999-04-07",
+          "adjusted_ath": 82.27606964111328
+        },
+        {
+          "date": "1999-04-08",
+          "adjusted_ath": 83.31880187988281
+        },
+        {
+          "date": "1999-04-09",
+          "adjusted_ath": 83.33809661865234
+        },
+        {
+          "date": "1999-04-12",
+          "adjusted_ath": 84.22631072998047
+        },
+        {
+          "date": "1999-04-26",
+          "adjusted_ath": 84.40010833740234
+        },
+        {
+          "date": "1999-04-27",
+          "adjusted_ath": 84.80558776855469
+        },
+        {
+          "date": "1999-05-13",
+          "adjusted_ath": 84.86353302001953
+        },
+        {
+          "date": "1999-06-30",
+          "adjusted_ath": 84.90670776367188
+        },
+        {
+          "date": "1999-07-01",
+          "adjusted_ath": 85.54579162597656
+        },
+        {
+          "date": "1999-07-02",
+          "adjusted_ath": 86.39796447753906
+        },
+        {
+          "date": "1999-07-07",
+          "adjusted_ath": 86.49483489990234
+        },
+        {
+          "date": "1999-07-08",
+          "adjusted_ath": 86.56255340576172
+        },
+        {
+          "date": "1999-07-09",
+          "adjusted_ath": 87.07581329345703
+        },
+        {
+          "date": "1999-07-15",
+          "adjusted_ath": 87.41472625732422
+        },
+        {
+          "date": "1999-07-16",
+          "adjusted_ath": 87.88920593261719
+        },
+        {
+          "date": "1999-11-17",
+          "adjusted_ath": 88.02021026611328
+        },
+        {
+          "date": "1999-11-18",
+          "adjusted_ath": 88.64173889160156
+        },
+        {
+          "date": "1999-12-03",
+          "adjusted_ath": 89.39917755126953
+        },
+        {
+          "date": "1999-12-21",
+          "adjusted_ath": 89.59915161132812
+        },
+        {
+          "date": "1999-12-22",
+          "adjusted_ath": 89.83281707763672
+        },
+        {
+          "date": "1999-12-23",
+          "adjusted_ath": 91.26382446289062
+        },
+        {
+          "date": "1999-12-29",
+          "adjusted_ath": 91.46824645996094
+        },
+        {
+          "date": "1999-12-31",
+          "adjusted_ath": 91.50719451904297
+        },
+        {
+          "date": "2000-01-14",
+          "adjusted_ath": 91.56558990478516
+        },
+        {
+          "date": "2000-01-19",
+          "adjusted_ath": 91.58506774902344
+        },
+        {
+          "date": "2000-03-17",
+          "adjusted_ath": 91.7788314819336
+        },
+        {
+          "date": "2000-03-21",
+          "adjusted_ath": 93.1842269897461
+        },
+        {
+          "date": "2000-03-22",
+          "adjusted_ath": 93.75025939941406
+        },
+        {
+          "date": "2000-03-23",
+          "adjusted_ath": 95.35077667236328
+        },
+        {
+          "date": "2000-03-24",
+          "adjusted_ath": 95.91688537597656
+        },
+        {
+          "date": "2006-10-26",
+          "adjusted_ath": 95.96834564208984
+        },
+        {
+          "date": "2006-11-08",
+          "adjusted_ath": 96.05831909179688
+        },
+        {
+          "date": "2006-11-14",
+          "adjusted_ath": 96.54920959472656
+        },
+        {
+          "date": "2006-11-15",
+          "adjusted_ath": 96.82589721679688
+        },
+        {
+          "date": "2006-11-16",
+          "adjusted_ath": 97.07483673095703
+        },
+        {
+          "date": "2006-11-17",
+          "adjusted_ath": 97.10249328613281
+        },
+        {
+          "date": "2006-11-20",
+          "adjusted_ath": 97.15778350830078
+        },
+        {
+          "date": "2006-11-21",
+          "adjusted_ath": 97.2546157836914
+        },
+        {
+          "date": "2006-11-22",
+          "adjusted_ath": 97.44830322265625
+        },
+        {
+          "date": "2006-12-04",
+          "adjusted_ath": 97.70403289794922
+        },
+        {
+          "date": "2006-12-05",
+          "adjusted_ath": 98.12593078613281
+        },
+        {
+          "date": "2006-12-14",
+          "adjusted_ath": 98.96955871582031
+        },
+        {
+          "date": "2006-12-15",
+          "adjusted_ath": 98.97859191894531
+        },
+        {
+          "date": "2006-12-27",
+          "adjusted_ath": 99.09683227539062
+        },
+        {
+          "date": "2007-01-12",
+          "adjusted_ath": 99.60445404052734
+        },
+        {
+          "date": "2007-01-24",
+          "adjusted_ath": 100.0981674194336
+        },
+        {
+          "date": "2007-02-01",
+          "adjusted_ath": 100.55706787109375
+        },
+        {
+          "date": "2007-02-02",
+          "adjusted_ath": 100.69615173339844
+        },
+        {
+          "date": "2007-02-05",
+          "adjusted_ath": 100.7239990234375
+        },
+        {
+          "date": "2007-02-06",
+          "adjusted_ath": 100.75180053710938
+        },
+        {
+          "date": "2007-02-07",
+          "adjusted_ath": 100.97428894042969
+        },
+        {
+          "date": "2007-02-14",
+          "adjusted_ath": 101.2524642944336
+        },
+        {
+          "date": "2007-02-15",
+          "adjusted_ath": 101.38455200195312
+        },
+        {
+          "date": "2007-02-20",
+          "adjusted_ath": 101.55146789550781
+        },
+        {
+          "date": "2007-04-16",
+          "adjusted_ath": 102.4150161743164
+        },
+        {
+          "date": "2007-04-17",
+          "adjusted_ath": 102.68727111816406
+        },
+        {
+          "date": "2007-04-18",
+          "adjusted_ath": 102.81293487548828
+        },
+        {
+          "date": "2007-04-20",
+          "adjusted_ath": 103.75543212890625
+        },
+        {
+          "date": "2007-04-25",
+          "adjusted_ath": 104.3558120727539
+        },
+        {
+          "date": "2007-04-26",
+          "adjusted_ath": 104.4744644165039
+        },
+        {
+          "date": "2007-05-03",
+          "adjusted_ath": 104.96320343017578
+        },
+        {
+          "date": "2007-05-04",
+          "adjusted_ath": 105.36113739013672
+        },
+        {
+          "date": "2007-05-07",
+          "adjusted_ath": 105.38203430175781
+        },
+        {
+          "date": "2007-05-09",
+          "adjusted_ath": 105.5286636352539
+        },
+        {
+          "date": "2007-05-16",
+          "adjusted_ath": 105.83578491210938
+        },
+        {
+          "date": "2007-05-18",
+          "adjusted_ath": 106.54791259765625
+        },
+        {
+          "date": "2007-05-30",
+          "adjusted_ath": 107.14828491210938
+        },
+        {
+          "date": "2007-06-01",
+          "adjusted_ath": 107.56718444824219
+        },
+        {
+          "date": "2007-06-04",
+          "adjusted_ath": 107.58116912841797
+        },
+        {
+          "date": "2007-07-12",
+          "adjusted_ath": 108.24811553955078
+        },
+        {
+          "date": "2007-07-13",
+          "adjusted_ath": 108.57066345214844
+        },
+        {
+          "date": "2007-07-19",
+          "adjusted_ath": 108.72491455078125
+        },
+        {
+          "date": "2007-10-05",
+          "adjusted_ath": 109.79017639160156
+        },
+        {
+          "date": "2007-10-09",
+          "adjusted_ath": 110.23397827148438
+        },
+        {
+          "date": "2012-08-16",
+          "adjusted_ath": 110.73519897460938
+        },
+        {
+          "date": "2012-08-17",
+          "adjusted_ath": 110.88333129882812
+        },
+        {
+          "date": "2012-08-20",
+          "adjusted_ath": 110.89115905761719
+        },
+        {
+          "date": "2012-09-06",
+          "adjusted_ath": 112.12333679199219
+        },
+        {
+          "date": "2012-09-07",
+          "adjusted_ath": 112.56013488769531
+        },
+        {
+          "date": "2012-09-12",
+          "adjusted_ath": 112.60691833496094
+        },
+        {
+          "date": "2012-09-13",
+          "adjusted_ath": 114.32264709472656
+        },
+        {
+          "date": "2012-09-14",
+          "adjusted_ath": 114.82953643798828
+        },
+        {
+          "date": "2013-01-02",
+          "adjusted_ath": 115.32958221435547
+        },
+        {
+          "date": "2013-01-04",
+          "adjusted_ath": 115.57431030273438
+        },
+        {
+          "date": "2013-01-10",
+          "adjusted_ath": 116.13494873046875
+        },
+        {
+          "date": "2013-01-17",
+          "adjusted_ath": 116.86136627197266
+        },
+        {
+          "date": "2013-01-18",
+          "adjusted_ath": 117.12197875976562
+        },
+        {
+          "date": "2013-01-22",
+          "adjusted_ath": 117.75365447998047
+        },
+        {
+          "date": "2013-01-23",
+          "adjusted_ath": 117.94309997558594
+        },
+        {
+          "date": "2013-01-24",
+          "adjusted_ath": 117.97479248046875
+        },
+        {
+          "date": "2013-01-25",
+          "adjusted_ath": 118.63793182373047
+        },
+        {
+          "date": "2013-01-29",
+          "adjusted_ath": 118.96177673339844
+        },
+        {
+          "date": "2013-02-01",
+          "adjusted_ath": 119.41973114013672
+        },
+        {
+          "date": "2013-02-08",
+          "adjusted_ath": 119.86189270019531
+        },
+        {
+          "date": "2013-02-12",
+          "adjusted_ath": 120.03562927246094
+        },
+        {
+          "date": "2013-02-13",
+          "adjusted_ath": 120.13823699951172
+        },
+        {
+          "date": "2013-02-14",
+          "adjusted_ath": 120.24879455566406
+        },
+        {
+          "date": "2013-02-19",
+          "adjusted_ath": 121.0068130493164
+        },
+        {
+          "date": "2013-03-05",
+          "adjusted_ath": 121.82804107666016
+        },
+        {
+          "date": "2013-03-06",
+          "adjusted_ath": 121.99381256103516
+        },
+        {
+          "date": "2013-03-07",
+          "adjusted_ath": 122.21491241455078
+        },
+        {
+          "date": "2013-03-08",
+          "adjusted_ath": 122.73602294921875
+        },
+        {
+          "date": "2013-03-11",
+          "adjusted_ath": 123.20191192626953
+        },
+        {
+          "date": "2013-03-14",
+          "adjusted_ath": 123.754638671875
+        },
+        {
+          "date": "2013-03-26",
+          "adjusted_ath": 123.87675476074219
+        },
+        {
+          "date": "2013-03-28",
+          "adjusted_ath": 124.25746154785156
+        },
+        {
+          "date": "2013-04-02",
+          "adjusted_ath": 124.37647247314453
+        },
+        {
+          "date": "2013-04-10",
+          "adjusted_ath": 125.84368133544922
+        },
+        {
+          "date": "2013-04-11",
+          "adjusted_ath": 126.25611877441406
+        },
+        {
+          "date": "2013-04-29",
+          "adjusted_ath": 126.34342956542969
+        },
+        {
+          "date": "2013-04-30",
+          "adjusted_ath": 126.64469909667969
+        },
+        {
+          "date": "2013-05-02",
+          "adjusted_ath": 126.70023345947266
+        },
+        {
+          "date": "2013-05-03",
+          "adjusted_ath": 127.985107421875
+        },
+        {
+          "date": "2013-05-06",
+          "adjusted_ath": 128.31031799316406
+        },
+        {
+          "date": "2013-05-07",
+          "adjusted_ath": 128.96063232421875
+        },
+        {
+          "date": "2013-05-08",
+          "adjusted_ath": 129.54754638671875
+        },
+        {
+          "date": "2013-05-10",
+          "adjusted_ath": 129.6030731201172
+        },
+        {
+          "date": "2013-05-13",
+          "adjusted_ath": 129.70614624023438
+        },
+        {
+          "date": "2013-05-14",
+          "adjusted_ath": 131.04652404785156
+        },
+        {
+          "date": "2013-05-15",
+          "adjusted_ath": 131.7523956298828
+        },
+        {
+          "date": "2013-05-17",
+          "adjusted_ath": 132.40272521972656
+        },
+        {
+          "date": "2013-05-21",
+          "adjusted_ath": 132.58523559570312
+        },
+        {
+          "date": "2013-07-11",
+          "adjusted_ath": 133.5019989013672
+        },
+        {
+          "date": "2013-07-12",
+          "adjusted_ath": 133.5577850341797
+        },
+        {
+          "date": "2013-07-15",
+          "adjusted_ath": 134.068115234375
+        },
+        {
+          "date": "2013-07-18",
+          "adjusted_ath": 134.6421356201172
+        },
+        {
+          "date": "2013-07-19",
+          "adjusted_ath": 134.88136291503906
+        },
+        {
+          "date": "2013-07-22",
+          "adjusted_ath": 135.14451599121094
+        },
+        {
+          "date": "2013-08-01",
+          "adjusted_ath": 136.06936645507812
+        },
+        {
+          "date": "2013-08-02",
+          "adjusted_ath": 136.30059814453125
+        },
+        {
+          "date": "2013-09-17",
+          "adjusted_ath": 136.396240234375
+        },
+        {
+          "date": "2013-09-18",
+          "adjusted_ath": 137.9749298095703
+        },
+        {
+          "date": "2013-10-17",
+          "adjusted_ath": 138.78366088867188
+        },
+        {
+          "date": "2013-10-18",
+          "adjusted_ath": 139.72108459472656
+        },
+        {
+          "date": "2013-10-21",
+          "adjusted_ath": 139.7290802001953
+        },
+        {
+          "date": "2013-10-22",
+          "adjusted_ath": 140.53831481933594
+        },
+        {
+          "date": "2013-10-25",
+          "adjusted_ath": 140.97091674804688
+        },
+        {
+          "date": "2013-10-28",
+          "adjusted_ath": 141.1952362060547
+        },
+        {
+          "date": "2013-10-29",
+          "adjusted_ath": 141.9484100341797
+        },
+        {
+          "date": "2013-11-08",
+          "adjusted_ath": 142.04454040527344
+        },
+        {
+          "date": "2013-11-11",
+          "adjusted_ath": 142.0685577392578
+        },
+        {
+          "date": "2013-11-13",
+          "adjusted_ath": 142.91790771484375
+        },
+        {
+          "date": "2013-11-14",
+          "adjusted_ath": 143.63096618652344
+        },
+        {
+          "date": "2013-11-15",
+          "adjusted_ath": 144.25588989257812
+        },
+        {
+          "date": "2013-11-22",
+          "adjusted_ath": 144.86480712890625
+        },
+        {
+          "date": "2013-11-27",
+          "adjusted_ath": 145.1131134033203
+        },
+        {
+          "date": "2013-12-09",
+          "adjusted_ath": 145.33749389648438
+        },
+        {
+          "date": "2013-12-18",
+          "adjusted_ath": 145.57791137695312
+        },
+        {
+          "date": "2013-12-20",
+          "adjusted_ath": 146.25547790527344
+        },
+        {
+          "date": "2013-12-23",
+          "adjusted_ath": 147.03680419921875
+        },
+        {
+          "date": "2013-12-24",
+          "adjusted_ath": 147.3590087890625
+        },
+        {
+          "date": "2013-12-26",
+          "adjusted_ath": 148.1082000732422
+        },
+        {
+          "date": "2013-12-31",
+          "adjusted_ath": 148.77679443359375
+        },
+        {
+          "date": "2014-02-24",
+          "adjusted_ath": 148.9540252685547
+        },
+        {
+          "date": "2014-02-27",
+          "adjusted_ath": 149.68707275390625
+        },
+        {
+          "date": "2014-02-28",
+          "adjusted_ath": 150.06565856933594
+        },
+        {
+          "date": "2014-03-04",
+          "adjusted_ath": 151.1048126220703
+        },
+        {
+          "date": "2014-03-05",
+          "adjusted_ath": 151.2417755126953
+        },
+        {
+          "date": "2014-03-06",
+          "adjusted_ath": 151.58815002441406
+        },
+        {
+          "date": "2014-03-07",
+          "adjusted_ath": 151.652587890625
+        },
+        {
+          "date": "2014-04-01",
+          "adjusted_ath": 152.31382751464844
+        },
+        {
+          "date": "2014-04-02",
+          "adjusted_ath": 152.82359313964844
+        },
+        {
+          "date": "2014-05-12",
+          "adjusted_ath": 153.55984497070312
+        },
+        {
+          "date": "2014-05-13",
+          "adjusted_ath": 153.69740295410156
+        },
+        {
+          "date": "2014-05-23",
+          "adjusted_ath": 154.01296997070312
+        },
+        {
+          "date": "2014-05-27",
+          "adjusted_ath": 154.95962524414062
+        },
+        {
+          "date": "2014-05-29",
+          "adjusted_ath": 155.64732360839844
+        },
+        {
+          "date": "2014-05-30",
+          "adjusted_ath": 155.89813232421875
+        },
+        {
+          "date": "2014-06-02",
+          "adjusted_ath": 156.076171875
+        },
+        {
+          "date": "2014-06-04",
+          "adjusted_ath": 156.31082153320312
+        },
+        {
+          "date": "2014-06-05",
+          "adjusted_ath": 157.33029174804688
+        },
+        {
+          "date": "2014-06-06",
+          "adjusted_ath": 158.082763671875
+        },
+        {
+          "date": "2014-06-09",
+          "adjusted_ath": 158.24452209472656
+        },
+        {
+          "date": "2014-06-10",
+          "adjusted_ath": 158.26071166992188
+        },
+        {
+          "date": "2014-06-18",
+          "adjusted_ath": 158.7947540283203
+        },
+        {
+          "date": "2014-06-19",
+          "adjusted_ath": 158.97274780273438
+        },
+        {
+          "date": "2014-06-20",
+          "adjusted_ath": 159.2954864501953
+        },
+        {
+          "date": "2014-07-01",
+          "adjusted_ath": 160.1816864013672
+        },
+        {
+          "date": "2014-07-02",
+          "adjusted_ath": 160.34422302246094
+        },
+        {
+          "date": "2014-07-03",
+          "adjusted_ath": 161.13284301757812
+        },
+        {
+          "date": "2014-07-23",
+          "adjusted_ath": 161.4905548095703
+        },
+        {
+          "date": "2014-07-24",
+          "adjusted_ath": 161.4987030029297
+        },
+        {
+          "date": "2014-08-20",
+          "adjusted_ath": 161.71823120117188
+        },
+        {
+          "date": "2014-08-21",
+          "adjusted_ath": 162.18972778320312
+        },
+        {
+          "date": "2014-08-25",
+          "adjusted_ath": 162.7587890625
+        },
+        {
+          "date": "2014-08-26",
+          "adjusted_ath": 162.86447143554688
+        },
+        {
+          "date": "2014-08-29",
+          "adjusted_ath": 163.17347717285156
+        },
+        {
+          "date": "2014-09-05",
+          "adjusted_ath": 163.49859619140625
+        },
+        {
+          "date": "2014-09-18",
+          "adjusted_ath": 164.0758056640625
+        },
+        {
+          "date": "2014-10-31",
+          "adjusted_ath": 164.71214294433594
+        },
+        {
+          "date": "2014-11-03",
+          "adjusted_ath": 164.8019256591797
+        },
+        {
+          "date": "2014-11-05",
+          "adjusted_ath": 165.2675323486328
+        },
+        {
+          "date": "2014-11-06",
+          "adjusted_ath": 165.92910766601562
+        },
+        {
+          "date": "2014-11-07",
+          "adjusted_ath": 166.08425903320312
+        },
+        {
+          "date": "2014-11-10",
+          "adjusted_ath": 166.60702514648438
+        },
+        {
+          "date": "2014-11-11",
+          "adjusted_ath": 166.77035522460938
+        },
+        {
+          "date": "2014-11-13",
+          "adjusted_ath": 166.77859497070312
+        },
+        {
+          "date": "2014-11-14",
+          "adjusted_ath": 166.81942749023438
+        },
+        {
+          "date": "2014-11-17",
+          "adjusted_ath": 166.9255828857422
+        },
+        {
+          "date": "2014-11-18",
+          "adjusted_ath": 167.88937377929688
+        },
+        {
+          "date": "2014-11-20",
+          "adjusted_ath": 167.91384887695312
+        },
+        {
+          "date": "2014-11-21",
+          "adjusted_ath": 168.8123779296875
+        },
+        {
+          "date": "2014-11-24",
+          "adjusted_ath": 169.28607177734375
+        },
+        {
+          "date": "2014-11-26",
+          "adjusted_ath": 169.5965118408203
+        },
+        {
+          "date": "2014-12-03",
+          "adjusted_ath": 169.80062866210938
+        },
+        {
+          "date": "2014-12-05",
+          "adjusted_ath": 169.89048767089844
+        },
+        {
+          "date": "2014-12-22",
+          "adjusted_ath": 170.3928985595703
+        },
+        {
+          "date": "2014-12-23",
+          "adjusted_ath": 170.62281799316406
+        },
+        {
+          "date": "2014-12-24",
+          "adjusted_ath": 170.6392364501953
+        },
+        {
+          "date": "2014-12-26",
+          "adjusted_ath": 171.18951416015625
+        },
+        {
+          "date": "2014-12-29",
+          "adjusted_ath": 171.41949462890625
+        },
+        {
+          "date": "2015-02-12",
+          "adjusted_ath": 171.583740234375
+        },
+        {
+          "date": "2015-02-13",
+          "adjusted_ath": 172.29002380371094
+        },
+        {
+          "date": "2015-02-17",
+          "adjusted_ath": 172.56106567382812
+        },
+        {
+          "date": "2015-02-18",
+          "adjusted_ath": 172.5775604248047
+        },
+        {
+          "date": "2015-02-20",
+          "adjusted_ath": 173.48915100097656
+        },
+        {
+          "date": "2015-02-24",
+          "adjusted_ath": 173.9572296142578
+        },
+        {
+          "date": "2015-03-02",
+          "adjusted_ath": 174.10508728027344
+        },
+        {
+          "date": "2015-04-23",
+          "adjusted_ath": 174.1975555419922
+        },
+        {
+          "date": "2015-04-24",
+          "adjusted_ath": 174.6017608642578
+        },
+        {
+          "date": "2015-05-14",
+          "adjusted_ath": 175.0637664794922
+        },
+        {
+          "date": "2015-05-15",
+          "adjusted_ath": 175.25352478027344
+        },
+        {
+          "date": "2015-05-18",
+          "adjusted_ath": 175.7980194091797
+        },
+        {
+          "date": "2015-05-21",
+          "adjusted_ath": 176.12799072265625
+        },
+        {
+          "date": "2015-07-17",
+          "adjusted_ath": 176.1391143798828
+        },
+        {
+          "date": "2015-07-20",
+          "adjusted_ath": 176.2303009033203
+        },
+        {
+          "date": "2016-04-18",
+          "adjusted_ath": 176.29725646972656
+        },
+        {
+          "date": "2016-04-19",
+          "adjusted_ath": 176.8533935546875
+        },
+        {
+          "date": "2016-04-20",
+          "adjusted_ath": 177.02191162109375
+        },
+        {
+          "date": "2016-05-27",
+          "adjusted_ath": 177.13986206054688
+        },
+        {
+          "date": "2016-06-01",
+          "adjusted_ath": 177.16517639160156
+        },
+        {
+          "date": "2016-06-02",
+          "adjusted_ath": 177.7043914794922
+        },
+        {
+          "date": "2016-06-06",
+          "adjusted_ath": 178.0751190185547
+        },
+        {
+          "date": "2016-06-07",
+          "adjusted_ath": 178.35311889648438
+        },
+        {
+          "date": "2016-06-08",
+          "adjusted_ath": 178.93453979492188
+        },
+        {
+          "date": "2016-07-08",
+          "adjusted_ath": 180.10215759277344
+        },
+        {
+          "date": "2016-07-11",
+          "adjusted_ath": 180.7374267578125
+        },
+        {
+          "date": "2016-07-12",
+          "adjusted_ath": 182.0501708984375
+        },
+        {
+          "date": "2016-07-14",
+          "adjusted_ath": 183.04112243652344
+        },
+        {
+          "date": "2016-07-18",
+          "adjusted_ath": 183.28671264648438
+        },
+        {
+          "date": "2016-07-20",
+          "adjusted_ath": 183.86264038085938
+        },
+        {
+          "date": "2016-07-22",
+          "adjusted_ath": 183.98965454101562
+        },
+        {
+          "date": "2016-08-05",
+          "adjusted_ath": 184.78579711914062
+        },
+        {
+          "date": "2016-08-11",
+          "adjusted_ath": 185.1838836669922
+        },
+        {
+          "date": "2016-08-15",
+          "adjusted_ath": 185.5565185546875
+        },
+        {
+          "date": "2016-11-15",
+          "adjusted_ath": 185.80430603027344
+        },
+        {
+          "date": "2016-11-17",
+          "adjusted_ath": 186.40872192382812
+        },
+        {
+          "date": "2016-11-21",
+          "adjusted_ath": 187.39610290527344
+        },
+        {
+          "date": "2016-11-22",
+          "adjusted_ath": 187.7620849609375
+        },
+        {
+          "date": "2016-11-23",
+          "adjusted_ath": 187.8643035888672
+        },
+        {
+          "date": "2016-11-25",
+          "adjusted_ath": 188.56228637695312
+        },
+        {
+          "date": "2016-12-06",
+          "adjusted_ath": 188.7154998779297
+        },
+        {
+          "date": "2016-12-07",
+          "adjusted_ath": 191.1840362548828
+        },
+        {
+          "date": "2016-12-08",
+          "adjusted_ath": 191.65223693847656
+        },
+        {
+          "date": "2016-12-09",
+          "adjusted_ath": 192.8098907470703
+        },
+        {
+          "date": "2016-12-13",
+          "adjusted_ath": 193.87391662597656
+        },
+        {
+          "date": "2017-01-04",
+          "adjusted_ath": 194.00628662109375
+        },
+        {
+          "date": "2017-01-06",
+          "adjusted_ath": 194.5457000732422
+        },
+        {
+          "date": "2017-01-24",
+          "adjusted_ath": 194.879638671875
+        },
+        {
+          "date": "2017-01-25",
+          "adjusted_ath": 196.56637573242188
+        },
+        {
+          "date": "2017-02-09",
+          "adjusted_ath": 197.44834899902344
+        },
+        {
+          "date": "2017-02-10",
+          "adjusted_ath": 198.22752380371094
+        },
+        {
+          "date": "2017-02-13",
+          "adjusted_ath": 199.30636596679688
+        },
+        {
+          "date": "2017-02-14",
+          "adjusted_ath": 200.10264587402344
+        },
+        {
+          "date": "2017-02-15",
+          "adjusted_ath": 201.14727783203125
+        },
+        {
+          "date": "2017-02-17",
+          "adjusted_ath": 201.29287719726562
+        },
+        {
+          "date": "2017-02-21",
+          "adjusted_ath": 202.4915313720703
+        },
+        {
+          "date": "2017-02-24",
+          "adjusted_ath": 202.70565795898438
+        },
+        {
+          "date": "2017-02-27",
+          "adjusted_ath": 203.0224151611328
+        },
+        {
+          "date": "2017-03-01",
+          "adjusted_ath": 205.30860900878906
+        },
+        {
+          "date": "2017-05-02",
+          "adjusted_ath": 205.33319091796875
+        },
+        {
+          "date": "2017-05-05",
+          "adjusted_ath": 206.13299560546875
+        },
+        {
+          "date": "2017-05-10",
+          "adjusted_ath": 206.27914428710938
+        },
+        {
+          "date": "2017-05-15",
+          "adjusted_ath": 206.64895629882812
+        },
+        {
+          "date": "2017-05-24",
+          "adjusted_ath": 206.91552734375
+        },
+        {
+          "date": "2017-05-25",
+          "adjusted_ath": 207.90444946289062
+        },
+        {
+          "date": "2017-06-01",
+          "adjusted_ath": 209.28042602539062
+        },
+        {
+          "date": "2017-06-02",
+          "adjusted_ath": 209.97702026367188
+        },
+        {
+          "date": "2017-06-13",
+          "adjusted_ath": 210.3037872314453
+        },
+        {
+          "date": "2017-06-19",
+          "adjusted_ath": 211.42442321777344
+        },
+        {
+          "date": "2017-07-14",
+          "adjusted_ath": 212.20213317871094
+        },
+        {
+          "date": "2017-07-18",
+          "adjusted_ath": 212.28857421875
+        },
+        {
+          "date": "2017-07-19",
+          "adjusted_ath": 213.4379119873047
+        },
+        {
+          "date": "2017-07-20",
+          "adjusted_ath": 213.53297424316406
+        },
+        {
+          "date": "2017-07-25",
+          "adjusted_ath": 213.8095245361328
+        },
+        {
+          "date": "2017-07-26",
+          "adjusted_ath": 213.81814575195312
+        },
+        {
+          "date": "2017-08-02",
+          "adjusted_ath": 213.82676696777344
+        },
+        {
+          "date": "2017-08-07",
+          "adjusted_ath": 214.1983642578125
+        },
+        {
+          "date": "2017-09-11",
+          "adjusted_ath": 215.35630798339844
+        },
+        {
+          "date": "2017-09-12",
+          "adjusted_ath": 216.0822296142578
+        },
+        {
+          "date": "2017-09-13",
+          "adjusted_ath": 216.18592834472656
+        },
+        {
+          "date": "2017-09-15",
+          "adjusted_ath": 216.40774536132812
+        },
+        {
+          "date": "2017-09-18",
+          "adjusted_ath": 216.86802673339844
+        },
+        {
+          "date": "2017-09-19",
+          "adjusted_ath": 217.08511352539062
+        },
+        {
+          "date": "2017-09-20",
+          "adjusted_ath": 217.16323852539062
+        },
+        {
+          "date": "2017-09-28",
+          "adjusted_ath": 217.41510009765625
+        },
+        {
+          "date": "2017-09-29",
+          "adjusted_ath": 218.1793670654297
+        },
+        {
+          "date": "2017-10-02",
+          "adjusted_ath": 219.12599182128906
+        },
+        {
+          "date": "2017-10-03",
+          "adjusted_ath": 219.5948944091797
+        },
+        {
+          "date": "2017-10-04",
+          "adjusted_ath": 219.85548400878906
+        },
+        {
+          "date": "2017-10-05",
+          "adjusted_ath": 221.1581268310547
+        },
+        {
+          "date": "2017-10-11",
+          "adjusted_ath": 221.4707489013672
+        },
+        {
+          "date": "2017-10-16",
+          "adjusted_ath": 221.70523071289062
+        },
+        {
+          "date": "2017-10-17",
+          "adjusted_ath": 221.86155700683594
+        },
+        {
+          "date": "2017-10-18",
+          "adjusted_ath": 222.07864379882812
+        },
+        {
+          "date": "2017-10-19",
+          "adjusted_ath": 222.1394500732422
+        },
+        {
+          "date": "2017-10-20",
+          "adjusted_ath": 223.28578186035156
+        },
+        {
+          "date": "2017-10-27",
+          "adjusted_ath": 223.80685424804688
+        },
+        {
+          "date": "2017-11-03",
+          "adjusted_ath": 224.4495086669922
+        },
+        {
+          "date": "2017-11-06",
+          "adjusted_ath": 224.79693603515625
+        },
+        {
+          "date": "2017-11-08",
+          "adjusted_ath": 225.02267456054688
+        },
+        {
+          "date": "2017-11-21",
+          "adjusted_ath": 225.7869110107422
+        },
+        {
+          "date": "2017-11-24",
+          "adjusted_ath": 226.10826110839844
+        },
+        {
+          "date": "2017-11-28",
+          "adjusted_ath": 228.28799438476562
+        },
+        {
+          "date": "2017-11-30",
+          "adjusted_ath": 230.14651489257812
+        },
+        {
+          "date": "2017-12-08",
+          "adjusted_ath": 230.58071899414062
+        },
+        {
+          "date": "2017-12-11",
+          "adjusted_ath": 231.27552795410156
+        },
+        {
+          "date": "2017-12-12",
+          "adjusted_ath": 231.6836700439453
+        },
+        {
+          "date": "2017-12-15",
+          "adjusted_ath": 232.63218688964844
+        },
+        {
+          "date": "2017-12-18",
+          "adjusted_ath": 234.10743713378906
+        },
+        {
+          "date": "2018-01-02",
+          "adjusted_ath": 234.60498046875
+        },
+        {
+          "date": "2018-01-03",
+          "adjusted_ath": 236.08885192871094
+        },
+        {
+          "date": "2018-01-04",
+          "adjusted_ath": 237.08395385742188
+        },
+        {
+          "date": "2018-01-05",
+          "adjusted_ath": 238.6638641357422
+        },
+        {
+          "date": "2018-01-08",
+          "adjusted_ath": 239.10032653808594
+        },
+        {
+          "date": "2018-01-09",
+          "adjusted_ath": 239.6414337158203
+        },
+        {
+          "date": "2018-01-11",
+          "adjusted_ath": 241.02066040039062
+        },
+        {
+          "date": "2018-01-12",
+          "adjusted_ath": 242.5918426513672
+        },
+        {
+          "date": "2018-01-17",
+          "adjusted_ath": 244.0669708251953
+        },
+        {
+          "date": "2018-01-19",
+          "adjusted_ath": 244.7653350830078
+        },
+        {
+          "date": "2018-01-22",
+          "adjusted_ath": 246.7554473876953
+        },
+        {
+          "date": "2018-01-23",
+          "adjusted_ath": 247.27928161621094
+        },
+        {
+          "date": "2018-01-25",
+          "adjusted_ath": 247.28794860839844
+        },
+        {
+          "date": "2018-01-26",
+          "adjusted_ath": 250.1509552001953
+        },
+        {
+          "date": "2018-08-06",
+          "adjusted_ath": 250.57293701171875
+        },
+        {
+          "date": "2018-08-07",
+          "adjusted_ath": 251.4003143310547
+        },
+        {
+          "date": "2018-08-20",
+          "adjusted_ath": 251.47959899902344
+        },
+        {
+          "date": "2018-08-21",
+          "adjusted_ath": 252.0694122314453
+        },
+        {
+          "date": "2018-08-24",
+          "adjusted_ath": 253.09933471679688
+        },
+        {
+          "date": "2018-08-27",
+          "adjusted_ath": 255.0977325439453
+        },
+        {
+          "date": "2018-08-28",
+          "adjusted_ath": 255.22088623046875
+        },
+        {
+          "date": "2018-08-29",
+          "adjusted_ath": 256.59429931640625
+        },
+        {
+          "date": "2018-09-20",
+          "adjusted_ath": 258.44287109375
+        },
+        {
+          "date": "2019-04-12",
+          "adjusted_ath": 259.2236633300781
+        },
+        {
+          "date": "2019-04-22",
+          "adjusted_ath": 259.3218994140625
+        },
+        {
+          "date": "2019-04-23",
+          "adjusted_ath": 261.653564453125
+        },
+        {
+          "date": "2019-04-26",
+          "adjusted_ath": 262.1270751953125
+        },
+        {
+          "date": "2019-04-29",
+          "adjusted_ath": 262.5380554199219
+        },
+        {
+          "date": "2019-04-30",
+          "adjusted_ath": 262.672119140625
+        },
+        {
+          "date": "2019-05-03",
+          "adjusted_ath": 262.6809997558594
+        },
+        {
+          "date": "2019-06-20",
+          "adjusted_ath": 264.3159484863281
+        },
+        {
+          "date": "2019-07-01",
+          "adjusted_ath": 265.4219665527344
+        },
+        {
+          "date": "2019-07-02",
+          "adjusted_ath": 266.1131896972656
+        },
+        {
+          "date": "2019-07-03",
+          "adjusted_ath": 268.24078369140625
+        },
+        {
+          "date": "2019-07-11",
+          "adjusted_ath": 268.6986083984375
+        },
+        {
+          "date": "2019-07-12",
+          "adjusted_ath": 269.901611328125
+        },
+        {
+          "date": "2019-07-15",
+          "adjusted_ath": 269.9913330078125
+        },
+        {
+          "date": "2019-07-24",
+          "adjusted_ath": 270.61077880859375
+        },
+        {
+          "date": "2019-07-26",
+          "adjusted_ath": 271.1224670410156
+        },
+        {
+          "date": "2019-10-25",
+          "adjusted_ath": 272.0047302246094
+        },
+        {
+          "date": "2019-10-28",
+          "adjusted_ath": 273.5379333496094
+        },
+        {
+          "date": "2019-10-30",
+          "adjusted_ath": 274.29559326171875
+        },
+        {
+          "date": "2019-11-01",
+          "adjusted_ath": 276.09930419921875
+        },
+        {
+          "date": "2019-11-04",
+          "adjusted_ath": 277.20855712890625
+        },
+        {
+          "date": "2019-11-07",
+          "adjusted_ath": 277.93902587890625
+        },
+        {
+          "date": "2019-11-08",
+          "adjusted_ath": 278.62451171875
+        },
+        {
+          "date": "2019-11-12",
+          "adjusted_ath": 278.67864990234375
+        },
+        {
+          "date": "2019-11-13",
+          "adjusted_ath": 278.7688293457031
+        },
+        {
+          "date": "2019-11-14",
+          "adjusted_ath": 279.1746520996094
+        },
+        {
+          "date": "2019-11-15",
+          "adjusted_ath": 281.19482421875
+        },
+        {
+          "date": "2019-11-18",
+          "adjusted_ath": 281.40228271484375
+        },
+        {
+          "date": "2019-11-25",
+          "adjusted_ath": 282.619873046875
+        },
+        {
+          "date": "2019-11-26",
+          "adjusted_ath": 283.2601318359375
+        },
+        {
+          "date": "2019-11-27",
+          "adjusted_ath": 284.52276611328125
+        },
+        {
+          "date": "2019-12-12",
+          "adjusted_ath": 286.01080322265625
+        },
+        {
+          "date": "2019-12-13",
+          "adjusted_ath": 286.18218994140625
+        },
+        {
+          "date": "2019-12-16",
+          "adjusted_ath": 288.1483154296875
+        },
+        {
+          "date": "2019-12-17",
+          "adjusted_ath": 288.21136474609375
+        },
+        {
+          "date": "2019-12-18",
+          "adjusted_ath": 288.22943115234375
+        },
+        {
+          "date": "2019-12-19",
+          "adjusted_ath": 289.410888671875
+        },
+        {
+          "date": "2019-12-20",
+          "adjusted_ath": 290.6797180175781
+        },
+        {
+          "date": "2019-12-23",
+          "adjusted_ath": 291.1237487792969
+        },
+        {
+          "date": "2019-12-24",
+          "adjusted_ath": 291.1329345703125
+        },
+        {
+          "date": "2019-12-26",
+          "adjusted_ath": 292.6826171875
+        },
+        {
+          "date": "2020-01-02",
+          "adjusted_ath": 294.43182373046875
+        },
+        {
+          "date": "2020-01-09",
+          "adjusted_ath": 296.0450439453125
+        },
+        {
+          "date": "2020-01-13",
+          "adjusted_ath": 297.2232666015625
+        },
+        {
+          "date": "2020-01-15",
+          "adjusted_ath": 297.44085693359375
+        },
+        {
+          "date": "2020-01-16",
+          "adjusted_ath": 299.9150390625
+        },
+        {
+          "date": "2020-01-17",
+          "adjusted_ath": 300.84857177734375
+        },
+        {
+          "date": "2020-02-05",
+          "adjusted_ath": 301.67315673828125
+        },
+        {
+          "date": "2020-02-06",
+          "adjusted_ath": 302.68829345703125
+        },
+        {
+          "date": "2020-02-10",
+          "adjusted_ath": 303.3226623535156
+        },
+        {
+          "date": "2020-02-11",
+          "adjusted_ath": 303.8484191894531
+        },
+        {
+          "date": "2020-02-12",
+          "adjusted_ath": 305.80596923828125
+        },
+        {
+          "date": "2020-02-14",
+          "adjusted_ath": 305.9690856933594
+        },
+        {
+          "date": "2020-02-19",
+          "adjusted_ath": 306.6397705078125
+        },
+        {
+          "date": "2020-08-10",
+          "adjusted_ath": 307.2638244628906
+        },
+        {
+          "date": "2020-08-12",
+          "adjusted_ath": 308.97613525390625
+        },
+        {
+          "date": "2020-08-17",
+          "adjusted_ath": 309.40655517578125
+        },
+        {
+          "date": "2020-08-18",
+          "adjusted_ath": 310.0749816894531
+        },
+        {
+          "date": "2020-08-21",
+          "adjusted_ath": 310.8441162109375
+        },
+        {
+          "date": "2020-08-24",
+          "adjusted_ath": 313.9939270019531
+        },
+        {
+          "date": "2020-08-25",
+          "adjusted_ath": 315.09271240234375
+        },
+        {
+          "date": "2020-08-26",
+          "adjusted_ath": 318.2516784667969
+        },
+        {
+          "date": "2020-08-27",
+          "adjusted_ath": 318.9476013183594
+        },
+        {
+          "date": "2020-08-28",
+          "adjusted_ath": 321.0077819824219
+        },
+        {
+          "date": "2020-09-01",
+          "adjusted_ath": 322.8573303222656
+        },
+        {
+          "date": "2020-09-02",
+          "adjusted_ath": 327.5272216796875
+        },
+        {
+          "date": "2020-11-11",
+          "adjusted_ath": 327.89141845703125
+        },
+        {
+          "date": "2020-11-13",
+          "adjusted_ath": 329.20599365234375
+        },
+        {
+          "date": "2020-11-16",
+          "adjusted_ath": 333.3153991699219
+        },
+        {
+          "date": "2020-11-24",
+          "adjusted_ath": 333.9128723144531
+        },
+        {
+          "date": "2020-11-27",
+          "adjusted_ath": 334.3265686035156
+        },
+        {
+          "date": "2020-12-01",
+          "adjusted_ath": 336.4869384765625
+        },
+        {
+          "date": "2020-12-02",
+          "adjusted_ath": 337.19482421875
+        },
+        {
+          "date": "2020-12-04",
+          "adjusted_ath": 340.0079040527344
+        },
+        {
+          "date": "2020-12-08",
+          "adjusted_ath": 340.3020935058594
+        },
+        {
+          "date": "2020-12-17",
+          "adjusted_ath": 342.20513916015625
+        },
+        {
+          "date": "2020-12-28",
+          "adjusted_ath": 343.5991516113281
+        },
+        {
+          "date": "2020-12-31",
+          "adjusted_ath": 345.177978515625
+        },
+        {
+          "date": "2021-01-07",
+          "adjusted_ath": 349.9971618652344
+        },
+        {
+          "date": "2021-01-08",
+          "adjusted_ath": 351.9913330078125
+        },
+        {
+          "date": "2021-01-20",
+          "adjusted_ath": 354.4195556640625
+        },
+        {
+          "date": "2021-01-21",
+          "adjusted_ath": 354.7425231933594
+        },
+        {
+          "date": "2021-01-25",
+          "adjusted_ath": 354.8810729980469
+        },
+        {
+          "date": "2021-02-04",
+          "adjusted_ath": 356.5428466796875
+        },
+        {
+          "date": "2021-02-05",
+          "adjusted_ath": 357.9461364746094
+        },
+        {
+          "date": "2021-02-08",
+          "adjusted_ath": 360.5312805175781
+        },
+        {
+          "date": "2021-02-11",
+          "adjusted_ath": 360.7159423828125
+        },
+        {
+          "date": "2021-02-12",
+          "adjusted_ath": 362.4977111816406
+        },
+        {
+          "date": "2021-03-11",
+          "adjusted_ath": 363.3193054199219
+        },
+        {
+          "date": "2021-03-12",
+          "adjusted_ath": 363.8087158203125
+        },
+        {
+          "date": "2021-03-15",
+          "adjusted_ath": 365.9782409667969
+        },
+        {
+          "date": "2021-03-17",
+          "adjusted_ath": 366.7629699707031
+        },
+        {
+          "date": "2021-03-26",
+          "adjusted_ath": 366.7786865234375
+        },
+        {
+          "date": "2021-03-31",
+          "adjusted_ath": 367.1028747558594
+        },
+        {
+          "date": "2021-04-01",
+          "adjusted_ath": 371.0671691894531
+        },
+        {
+          "date": "2021-04-05",
+          "adjusted_ath": 376.3930969238281
+        },
+        {
+          "date": "2021-04-07",
+          "adjusted_ath": 376.6062927246094
+        },
+        {
+          "date": "2021-04-08",
+          "adjusted_ath": 378.39385986328125
+        },
+        {
+          "date": "2021-04-09",
+          "adjusted_ath": 381.1449279785156
+        },
+        {
+          "date": "2021-04-12",
+          "adjusted_ath": 381.283935546875
+        },
+        {
+          "date": "2021-04-13",
+          "adjusted_ath": 382.413818359375
+        },
+        {
+          "date": "2021-04-15",
+          "adjusted_ath": 385.2018127441406
+        },
+        {
+          "date": "2021-04-16",
+          "adjusted_ath": 386.4893493652344
+        },
+        {
+          "date": "2021-04-26",
+          "adjusted_ath": 386.8135986328125
+        },
+        {
+          "date": "2021-04-29",
+          "adjusted_ath": 389.0829772949219
+        },
+        {
+          "date": "2021-05-07",
+          "adjusted_ath": 390.990966796875
+        },
+        {
+          "date": "2021-06-04",
+          "adjusted_ath": 391.4356384277344
+        },
+        {
+          "date": "2021-06-10",
+          "adjusted_ath": 392.37109375
+        },
+        {
+          "date": "2021-06-11",
+          "adjusted_ath": 393.0195007324219
+        },
+        {
+          "date": "2021-06-14",
+          "adjusted_ath": 393.8995056152344
+        },
+        {
+          "date": "2021-06-24",
+          "adjusted_ath": 395.0394287109375
+        },
+        {
+          "date": "2021-06-25",
+          "adjusted_ath": 396.442626953125
+        },
+        {
+          "date": "2021-06-28",
+          "adjusted_ath": 397.24188232421875
+        },
+        {
+          "date": "2021-06-29",
+          "adjusted_ath": 397.4555969238281
+        },
+        {
+          "date": "2021-06-30",
+          "adjusted_ath": 397.7901306152344
+        },
+        {
+          "date": "2021-07-01",
+          "adjusted_ath": 399.9925231933594
+        },
+        {
+          "date": "2021-07-02",
+          "adjusted_ath": 403.0498962402344
+        },
+        {
+          "date": "2021-07-07",
+          "adjusted_ath": 403.7374572753906
+        },
+        {
+          "date": "2021-07-09",
+          "adjusted_ath": 404.72265625
+        },
+        {
+          "date": "2021-07-12",
+          "adjusted_ath": 406.17218017578125
+        },
+        {
+          "date": "2021-07-23",
+          "adjusted_ath": 408.8300476074219
+        },
+        {
+          "date": "2021-07-26",
+          "adjusted_ath": 409.8336181640625
+        },
+        {
+          "date": "2021-08-03",
+          "adjusted_ath": 409.9543762207031
+        },
+        {
+          "date": "2021-08-05",
+          "adjusted_ath": 410.5213317871094
+        },
+        {
+          "date": "2021-08-06",
+          "adjusted_ath": 411.19970703125
+        },
+        {
+          "date": "2021-08-10",
+          "adjusted_ath": 411.3761901855469
+        },
+        {
+          "date": "2021-08-11",
+          "adjusted_ath": 412.3984680175781
+        },
+        {
+          "date": "2021-08-12",
+          "adjusted_ath": 413.6343994140625
+        },
+        {
+          "date": "2021-08-13",
+          "adjusted_ath": 414.3871765136719
+        },
+        {
+          "date": "2021-08-16",
+          "adjusted_ath": 415.3629150390625
+        },
+        {
+          "date": "2021-08-23",
+          "adjusted_ath": 415.63238525390625
+        },
+        {
+          "date": "2021-08-24",
+          "adjusted_ath": 416.2922058105469
+        },
+        {
+          "date": "2021-08-25",
+          "adjusted_ath": 417.1656799316406
+        },
+        {
+          "date": "2021-08-27",
+          "adjusted_ath": 418.4110412597656
+        },
+        {
+          "date": "2021-08-30",
+          "adjusted_ath": 420.2509765625
+        },
+        {
+          "date": "2021-09-02",
+          "adjusted_ath": 421.1430969238281
+        },
+        {
+          "date": "2021-10-20",
+          "adjusted_ath": 421.76513671875
+        },
+        {
+          "date": "2021-10-21",
+          "adjusted_ath": 422.8651428222656
+        },
+        {
+          "date": "2021-10-25",
+          "adjusted_ath": 424.69244384765625
+        },
+        {
+          "date": "2021-10-26",
+          "adjusted_ath": 425.0746154785156
+        },
+        {
+          "date": "2021-10-28",
+          "adjusted_ath": 427.2747497558594
+        },
+        {
+          "date": "2021-10-29",
+          "adjusted_ath": 428.14178466796875
+        },
+        {
+          "date": "2021-11-01",
+          "adjusted_ath": 428.87823486328125
+        },
+        {
+          "date": "2021-11-02",
+          "adjusted_ath": 430.6123352050781
+        },
+        {
+          "date": "2021-11-03",
+          "adjusted_ath": 433.24127197265625
+        },
+        {
+          "date": "2021-11-04",
+          "adjusted_ath": 435.28289794921875
+        },
+        {
+          "date": "2021-11-05",
+          "adjusted_ath": 436.793212890625
+        },
+        {
+          "date": "2021-11-08",
+          "adjusted_ath": 437.16607666015625
+        },
+        {
+          "date": "2021-11-16",
+          "adjusted_ath": 437.4923400878906
+        },
+        {
+          "date": "2021-11-18",
+          "adjusted_ath": 437.9120178222656
+        },
+        {
+          "date": "2021-12-10",
+          "adjusted_ath": 438.8534240722656
+        },
+        {
+          "date": "2021-12-23",
+          "adjusted_ath": 440.26434326171875
+        },
+        {
+          "date": "2021-12-27",
+          "adjusted_ath": 446.4949645996094
+        },
+        {
+          "date": "2021-12-29",
+          "adjusted_ath": 446.7008361816406
+        },
+        {
+          "date": "2022-01-03",
+          "adjusted_ath": 446.9159851074219
+        },
+        {
+          "date": "2023-12-13",
+          "adjusted_ath": 452.27655029296875
+        },
+        {
+          "date": "2023-12-14",
+          "adjusted_ath": 453.7281188964844
+        },
+        {
+          "date": "2023-12-18",
+          "adjusted_ath": 455.5290832519531
+        },
+        {
+          "date": "2023-12-19",
+          "adjusted_ath": 458.2991638183594
+        },
+        {
+          "date": "2023-12-26",
+          "adjusted_ath": 459.08087158203125
+        },
+        {
+          "date": "2023-12-27",
+          "adjusted_ath": 459.9109191894531
+        },
+        {
+          "date": "2023-12-28",
+          "adjusted_ath": 460.0846862792969
+        },
+        {
+          "date": "2024-01-19",
+          "adjusted_ath": 465.624755859375
+        },
+        {
+          "date": "2024-01-22",
+          "adjusted_ath": 466.6092224121094
+        },
+        {
+          "date": "2024-01-23",
+          "adjusted_ath": 467.9700927734375
+        },
+        {
+          "date": "2024-01-24",
+          "adjusted_ath": 468.481689453125
+        },
+        {
+          "date": "2024-01-25",
+          "adjusted_ath": 471.0296936035156
+        },
+        {
+          "date": "2024-01-29",
+          "adjusted_ath": 474.15679931640625
+        },
+        {
+          "date": "2024-02-02",
+          "adjusted_ath": 477.1294860839844
+        },
+        {
+          "date": "2024-02-07",
+          "adjusted_ath": 480.7489013671875
+        },
+        {
+          "date": "2024-02-08",
+          "adjusted_ath": 480.9612121582031
+        },
+        {
+          "date": "2024-02-09",
+          "adjusted_ath": 483.740966796875
+        },
+        {
+          "date": "2024-02-15",
+          "adjusted_ath": 484.522705078125
+        },
+        {
+          "date": "2024-02-22",
+          "adjusted_ath": 489.8214416503906
+        },
+        {
+          "date": "2024-02-23",
+          "adjusted_ath": 490.1592102050781
+        },
+        {
+          "date": "2024-02-29",
+          "adjusted_ath": 490.3812561035156
+        },
+        {
+          "date": "2024-03-01",
+          "adjusted_ath": 494.9850769042969
+        },
+        {
+          "date": "2024-03-07",
+          "adjusted_ath": 496.87677001953125
+        },
+        {
+          "date": "2024-03-12",
+          "adjusted_ath": 498.7782287597656
+        },
+        {
+          "date": "2024-03-19",
+          "adjusted_ath": 499.2919616699219
+        },
+        {
+          "date": "2024-03-20",
+          "adjusted_ath": 503.9100646972656
+        },
+        {
+          "date": "2024-03-21",
+          "adjusted_ath": 505.5752868652344
+        },
+        {
+          "date": "2024-03-27",
+          "adjusted_ath": 506.5144958496094
+        },
+        {
+          "date": "2024-05-14",
+          "adjusted_ath": 506.6402893066406
+        },
+        {
+          "date": "2024-05-15",
+          "adjusted_ath": 512.9140625
+        },
+        {
+          "date": "2024-05-20",
+          "adjusted_ath": 513.18505859375
+        },
+        {
+          "date": "2024-05-21",
+          "adjusted_ath": 514.4437255859375
+        },
+        {
+          "date": "2024-06-05",
+          "adjusted_ath": 517.6482543945312
+        },
+        {
+          "date": "2024-06-10",
+          "adjusted_ath": 518.6068725585938
+        },
+        {
+          "date": "2024-06-11",
+          "adjusted_ath": 519.8557739257812
+        },
+        {
+          "date": "2024-06-12",
+          "adjusted_ath": 524.1253051757812
+        },
+        {
+          "date": "2024-06-13",
+          "adjusted_ath": 525.1806030273438
+        },
+        {
+          "date": "2024-06-14",
+          "adjusted_ath": 525.5001831054688
+        },
+        {
+          "date": "2024-06-17",
+          "adjusted_ath": 529.6826171875
+        },
+        {
+          "date": "2024-06-18",
+          "adjusted_ath": 531.0283813476562
+        },
+        {
+          "date": "2024-07-02",
+          "adjusted_ath": 533.2466430664062
+        },
+        {
+          "date": "2024-07-03",
+          "adjusted_ath": 535.6262817382812
+        },
+        {
+          "date": "2024-07-05",
+          "adjusted_ath": 538.7149658203125
+        },
+        {
+          "date": "2024-07-08",
+          "adjusted_ath": 539.336669921875
+        },
+        {
+          "date": "2024-07-09",
+          "adjusted_ath": 539.8610229492188
+        },
+        {
+          "date": "2024-07-10",
+          "adjusted_ath": 545.2031860351562
+        },
+        {
+          "date": "2024-07-15",
+          "adjusted_ath": 545.4071655273438
+        },
+        {
+          "date": "2024-07-16",
+          "adjusted_ath": 548.6414184570312
+        },
+        {
+          "date": "2024-09-19",
+          "adjusted_ath": 554.5858154296875
+        },
+        {
+          "date": "2024-09-23",
+          "adjusted_ath": 555.0106201171875
+        },
+        {
+          "date": "2024-09-24",
+          "adjusted_ath": 556.5986938476562
+        },
+        {
+          "date": "2024-09-26",
+          "adjusted_ath": 557.5728759765625
+        },
+        {
+          "date": "2024-09-30",
+          "adjusted_ath": 558.9953002929688
+        },
+        {
+          "date": "2024-10-09",
+          "adjusted_ath": 562.288330078125
+        },
+        {
+          "date": "2024-10-11",
+          "adjusted_ath": 564.6656494140625
+        },
+        {
+          "date": "2024-10-14",
+          "adjusted_ath": 569.28369140625
+        },
+        {
+          "date": "2024-10-18",
+          "adjusted_ath": 569.546630859375
+        },
+        {
+          "date": "2024-11-06",
+          "adjusted_ath": 575.83056640625
+        },
+        {
+          "date": "2024-11-07",
+          "adjusted_ath": 580.2831420898438
+        },
+        {
+          "date": "2024-11-08",
+          "adjusted_ath": 582.796630859375
+        },
+        {
+          "date": "2024-11-11",
+          "adjusted_ath": 583.3519897460938
+        },
+        {
+          "date": "2024-11-26",
+          "adjusted_ath": 585.193359375
+        },
+        {
+          "date": "2024-11-29",
+          "adjusted_ath": 587.0443115234375
+        },
+        {
+          "date": "2024-12-02",
+          "adjusted_ath": 588.0966796875
+        },
+        {
+          "date": "2024-12-03",
+          "adjusted_ath": 588.3694458007812
+        },
+        {
+          "date": "2024-12-04",
+          "adjusted_ath": 592.02294921875
+        },
+        {
+          "date": "2024-12-06",
+          "adjusted_ath": 592.1691284179688
+        },
+        {
+          "date": "2025-01-22",
+          "adjusted_ath": 592.8228759765625
+        },
+        {
+          "date": "2025-01-23",
+          "adjusted_ath": 596.0585327148438
+        },
+        {
+          "date": "2025-02-18",
+          "adjusted_ath": 597.759521484375
+        },
+        {
+          "date": "2025-02-19",
+          "adjusted_ath": 599.167236328125
+        },
+        {
+          "date": "2025-06-26",
+          "adjusted_ath": 601.703857421875
+        },
+        {
+          "date": "2025-06-27",
+          "adjusted_ath": 604.6932373046875
+        },
+        {
+          "date": "2025-06-30",
+          "adjusted_ath": 607.58447265625
+        },
+        {
+          "date": "2025-07-02",
+          "adjusted_ath": 610.1412963867188
+        },
+        {
+          "date": "2025-07-03",
+          "adjusted_ath": 614.9500122070312
+        },
+        {
+          "date": "2025-07-10",
+          "adjusted_ath": 615.4220581054688
+        },
+        {
+          "date": "2025-07-17",
+          "adjusted_ath": 617.605224609375
+        },
+        {
+          "date": "2025-07-21",
+          "adjusted_ath": 618.322998046875
+        },
+        {
+          "date": "2025-07-22",
+          "adjusted_ath": 618.41162109375
+        },
+        {
+          "date": "2025-07-23",
+          "adjusted_ath": 623.6727294921875
+        },
+        {
+          "date": "2025-07-24",
+          "adjusted_ath": 623.879150390625
+        },
+        {
+          "date": "2025-07-25",
+          "adjusted_ath": 626.5146484375
+        },
+        {
+          "date": "2025-08-08",
+          "adjusted_ath": 626.5933227539062
+        },
+        {
+          "date": "2025-08-12",
+          "adjusted_ath": 632.01171875
+        },
+        {
+          "date": "2025-08-13",
+          "adjusted_ath": 634.17529296875
+        },
+        {
+          "date": "2025-08-14",
+          "adjusted_ath": 634.2341918945312
+        },
+        {
+          "date": "2025-08-22",
+          "adjusted_ath": 634.5883178710938
+        },
+        {
+          "date": "2025-08-27",
+          "adjusted_ath": 635.8862915039062
+        },
+        {
+          "date": "2025-08-28",
+          "adjusted_ath": 638.1382446289062
+        },
+        {
+          "date": "2025-09-04",
+          "adjusted_ath": 638.3349609375
+        },
+        {
+          "date": "2025-09-09",
+          "adjusted_ath": 639.5248413085938
+        },
+        {
+          "date": "2025-09-10",
+          "adjusted_ath": 641.37353515625
+        },
+        {
+          "date": "2025-09-11",
+          "adjusted_ath": 646.70361328125
+        },
+        {
+          "date": "2025-09-15",
+          "adjusted_ath": 649.928955078125
+        },
+        {
+          "date": "2025-09-18",
+          "adjusted_ath": 651.2566528320312
+        },
+        {
+          "date": "2025-09-19",
+          "adjusted_ath": 654.4822387695312
+        },
+        {
+          "date": "2025-09-22",
+          "adjusted_ath": 657.57861328125
+        },
+        {
+          "date": "2025-10-01",
+          "adjusted_ath": 659.166259765625
+        },
+        {
+          "date": "2025-10-02",
+          "adjusted_ath": 659.9254760742188
+        },
+        {
+          "date": "2025-10-06",
+          "adjusted_ath": 662.2823486328125
+        },
+        {
+          "date": "2025-10-08",
+          "adjusted_ath": 663.7614135742188
+        },
+        {
+          "date": "2025-10-24",
+          "adjusted_ath": 667.843994140625
+        },
+        {
+          "date": "2025-10-27",
+          "adjusted_ath": 675.7230224609375
+        },
+        {
+          "date": "2025-10-28",
+          "adjusted_ath": 677.5177001953125
+        },
+        {
+          "date": "2025-10-29",
+          "adjusted_ath": 677.8431396484375
+        },
+        {
+          "date": "2025-12-10",
+          "adjusted_ath": 678.0206909179688
+        },
+        {
+          "date": "2025-12-11",
+          "adjusted_ath": 679.5984497070312
+        },
+        {
+          "date": "2025-12-23",
+          "adjusted_ath": 680.409912109375
+        },
+        {
+          "date": "2025-12-24",
+          "adjusted_ath": 682.8032836914062
+        },
+        {
+          "date": "2026-01-06",
+          "adjusted_ath": 684.2176513671875
+        },
+        {
+          "date": "2026-01-09",
+          "adjusted_ath": 686.452880859375
+        },
+        {
+          "date": "2026-01-12",
+          "adjusted_ath": 687.53076171875
+        },
+        {
+          "date": "2026-01-27",
+          "adjusted_ath": 687.8572387695312
+        },
+        {
+          "date": "2026-04-14",
+          "adjusted_ath": 688.71435546875
+        },
+        {
+          "date": "2026-04-15",
+          "adjusted_ath": 694.1489868164062
+        },
+        {
+          "date": "2026-04-16",
+          "adjusted_ath": 695.8546752929688
+        },
+        {
+          "date": "2026-04-17",
+          "adjusted_ath": 704.2645874023438
+        },
+        {
+          "date": "2026-04-22",
+          "adjusted_ath": 705.3257446289062
+        },
+        {
+          "date": "2026-04-24",
+          "adjusted_ath": 708.0331420898438
+        },
+        {
+          "date": "2026-04-27",
+          "adjusted_ath": 709.2529296875
+        },
+        {
+          "date": "2026-04-30",
+          "adjusted_ath": 712.7139892578125
+        },
+        {
+          "date": "2026-05-01",
+          "adjusted_ath": 714.6876220703125
+        },
+        {
+          "date": "2026-05-05",
+          "adjusted_ath": 717.7817993164062
+        },
+        {
+          "date": "2026-05-06",
+          "adjusted_ath": 727.7586059570312
+        },
+        {
+          "date": "2026-05-08",
+          "adjusted_ath": 731.5172119140625
+        },
+        {
+          "date": "2026-05-11",
+          "adjusted_ath": 733.1832885742188
+        },
+        {
+          "date": "2026-05-13",
+          "adjusted_ath": 736.1683959960938
+        },
+        {
+          "date": "2026-05-14",
+          "adjusted_ath": 741.9799194335938
+        },
+        {
+          "date": "2026-05-26",
+          "adjusted_ath": 744.3798828125
+        },
+        {
+          "date": "2026-05-28",
+          "adjusted_ath": 748.356689453125
+        },
+        {
+          "date": "2026-05-29",
+          "adjusted_ath": 750.2211303710938
+        },
+        {
+          "date": "2026-06-01",
+          "adjusted_ath": 752.2640991210938
+        },
+        {
+          "date": "2026-06-02",
+          "adjusted_ath": 753.28564453125
+        },
+        {
+          "date": "2026-08-03",
+          "adjusted_ath": 753.3370971679688
+        },
+        {
+          "date": "2026-08-04",
+          "adjusted_ath": 766.9190063476562
+        },
+        {
+          "date": "2026-08-07",
+          "adjusted_ath": 768.8379516601562
+        },
+        {
+          "date": "2026-08-13",
+          "adjusted_ath": 773.4315185546875
+        },
+        {
+          "date": "2026-10-06",
+          "adjusted_ath": 776.5582275390625
+        }
+      ],
+      "history_sessions": 252,
+      "history": [
+        {
+          "date": "2025-12-24",
+          "close": 690.3800048828125,
+          "adjusted_close": 682.8032836914062
+        },
+        {
+          "date": "2025-12-26",
+          "close": 690.3099975585938,
+          "adjusted_close": 682.7340698242188
+        },
+        {
+          "date": "2025-12-29",
+          "close": 687.8499755859375,
+          "adjusted_close": 680.3010864257812
+        },
+        {
+          "date": "2025-12-30",
+          "close": 687.010009765625,
+          "adjusted_close": 679.47021484375
+        },
+        {
+          "date": "2025-12-31",
+          "close": 681.9199829101562,
+          "adjusted_close": 674.4360961914062
+        },
+        {
+          "date": "2026-01-02",
+          "close": 683.1699829101562,
+          "adjusted_close": 675.6724243164062
+        },
+        {
+          "date": "2026-01-05",
+          "close": 687.719970703125,
+          "adjusted_close": 680.1725463867188
+        },
+        {
+          "date": "2026-01-06",
+          "close": 691.8099975585938,
+          "adjusted_close": 684.2176513671875
+        },
+        {
+          "date": "2026-01-07",
+          "close": 689.5800170898438,
+          "adjusted_close": 682.0121459960938
+        },
+        {
+          "date": "2026-01-08",
+          "close": 689.510009765625,
+          "adjusted_close": 681.9429321289062
+        },
+        {
+          "date": "2026-01-09",
+          "close": 694.0700073242188,
+          "adjusted_close": 686.452880859375
+        },
+        {
+          "date": "2026-01-12",
+          "close": 695.1599731445312,
+          "adjusted_close": 687.53076171875
+        },
+        {
+          "date": "2026-01-13",
+          "close": 693.77001953125,
+          "adjusted_close": 686.1561279296875
+        },
+        {
+          "date": "2026-01-14",
+          "close": 690.3599853515625,
+          "adjusted_close": 682.7835083007812
+        },
+        {
+          "date": "2026-01-15",
+          "close": 692.239990234375,
+          "adjusted_close": 684.6428833007812
+        },
+        {
+          "date": "2026-01-16",
+          "close": 691.6599731445312,
+          "adjusted_close": 684.0692138671875
+        },
+        {
+          "date": "2026-01-20",
+          "close": 677.5800170898438,
+          "adjusted_close": 670.1437377929688
+        },
+        {
+          "date": "2026-01-21",
+          "close": 685.4000244140625,
+          "adjusted_close": 677.8779296875
+        },
+        {
+          "date": "2026-01-22",
+          "close": 688.97998046875,
+          "adjusted_close": 681.418701171875
+        },
+        {
+          "date": "2026-01-23",
+          "close": 689.22998046875,
+          "adjusted_close": 681.6658935546875
+        },
+        {
+          "date": "2026-01-26",
+          "close": 692.72998046875,
+          "adjusted_close": 685.1275024414062
+        },
+        {
+          "date": "2026-01-27",
+          "close": 695.489990234375,
+          "adjusted_close": 687.8572387695312
+        },
+        {
+          "date": "2026-01-28",
+          "close": 695.4199829101562,
+          "adjusted_close": 687.7880249023438
+        },
+        {
+          "date": "2026-01-29",
+          "close": 694.0399780273438,
+          "adjusted_close": 686.423095703125
+        },
+        {
+          "date": "2026-01-30",
+          "close": 691.969970703125,
+          "adjusted_close": 684.3757934570312
+        },
+        {
+          "date": "2026-02-02",
+          "close": 695.4099731445312,
+          "adjusted_close": 687.7780151367188
+        },
+        {
+          "date": "2026-02-03",
+          "close": 689.530029296875,
+          "adjusted_close": 681.9627075195312
+        },
+        {
+          "date": "2026-02-04",
+          "close": 686.1900024414062,
+          "adjusted_close": 678.6593017578125
+        },
+        {
+          "date": "2026-02-05",
+          "close": 677.6199951171875,
+          "adjusted_close": 670.183349609375
+        },
+        {
+          "date": "2026-02-06",
+          "close": 690.6199951171875,
+          "adjusted_close": 683.0406494140625
+        },
+        {
+          "date": "2026-02-09",
+          "close": 693.9500122070312,
+          "adjusted_close": 686.3341064453125
+        },
+        {
+          "date": "2026-02-10",
+          "close": 692.1199951171875,
+          "adjusted_close": 684.524169921875
+        },
+        {
+          "date": "2026-02-11",
+          "close": 691.9600219726562,
+          "adjusted_close": 684.3660278320312
+        },
+        {
+          "date": "2026-02-12",
+          "close": 681.27001953125,
+          "adjusted_close": 673.7932739257812
+        },
+        {
+          "date": "2026-02-13",
+          "close": 681.75,
+          "adjusted_close": 674.2680053710938
+        },
+        {
+          "date": "2026-02-17",
+          "close": 682.8499755859375,
+          "adjusted_close": 675.3558959960938
+        },
+        {
+          "date": "2026-02-18",
+          "close": 686.2899780273438,
+          "adjusted_close": 678.7581787109375
+        },
+        {
+          "date": "2026-02-19",
+          "close": 684.47998046875,
+          "adjusted_close": 676.968017578125
+        },
+        {
+          "date": "2026-02-20",
+          "close": 689.4299926757812,
+          "adjusted_close": 681.86376953125
+        },
+        {
+          "date": "2026-02-23",
+          "close": 682.3900146484375,
+          "adjusted_close": 674.9010009765625
+        },
+        {
+          "date": "2026-02-24",
+          "close": 687.3499755859375,
+          "adjusted_close": 679.8065185546875
+        },
+        {
+          "date": "2026-02-25",
+          "close": 693.1500244140625,
+          "adjusted_close": 685.5429077148438
+        },
+        {
+          "date": "2026-02-26",
+          "close": 689.2999877929688,
+          "adjusted_close": 681.735107421875
+        },
+        {
+          "date": "2026-02-27",
+          "close": 685.989990234375,
+          "adjusted_close": 678.4614868164062
+        },
+        {
+          "date": "2026-03-02",
+          "close": 686.3800048828125,
+          "adjusted_close": 678.8472290039062
+        },
+        {
+          "date": "2026-03-03",
+          "close": 680.3300170898438,
+          "adjusted_close": 672.8636474609375
+        },
+        {
+          "date": "2026-03-04",
+          "close": 685.1300048828125,
+          "adjusted_close": 677.6109008789062
+        },
+        {
+          "date": "2026-03-05",
+          "close": 681.3099975585938,
+          "adjusted_close": 673.8328247070312
+        },
+        {
+          "date": "2026-03-06",
+          "close": 672.3800048828125,
+          "adjusted_close": 665.0008544921875
+        },
+        {
+          "date": "2026-03-09",
+          "close": 678.27001953125,
+          "adjusted_close": 670.8262329101562
+        },
+        {
+          "date": "2026-03-10",
+          "close": 677.1799926757812,
+          "adjusted_close": 669.7481689453125
+        },
+        {
+          "date": "2026-03-11",
+          "close": 676.3300170898438,
+          "adjusted_close": 668.9075317382812
+        },
+        {
+          "date": "2026-03-12",
+          "close": 666.0599975585938,
+          "adjusted_close": 658.750244140625
+        },
+        {
+          "date": "2026-03-13",
+          "close": 662.2899780273438,
+          "adjusted_close": 655.0216064453125
+        },
+        {
+          "date": "2026-03-16",
+          "close": 669.030029296875,
+          "adjusted_close": 661.6876831054688
+        },
+        {
+          "date": "2026-03-17",
+          "close": 670.7899780273438,
+          "adjusted_close": 663.4282836914062
+        },
+        {
+          "date": "2026-03-18",
+          "close": 661.4299926757812,
+          "adjusted_close": 654.1710205078125
+        },
+        {
+          "date": "2026-03-19",
+          "close": 659.7999877929688,
+          "adjusted_close": 652.558837890625
+        },
+        {
+          "date": "2026-03-20",
+          "close": 648.5700073242188,
+          "adjusted_close": 643.2039794921875
+        },
+        {
+          "date": "2026-03-23",
+          "close": 655.3800048828125,
+          "adjusted_close": 649.9576416015625
+        },
+        {
+          "date": "2026-03-24",
+          "close": 653.1799926757812,
+          "adjusted_close": 647.7758178710938
+        },
+        {
+          "date": "2026-03-25",
+          "close": 656.8200073242188,
+          "adjusted_close": 651.3857421875
+        },
+        {
+          "date": "2026-03-26",
+          "close": 645.0900268554688,
+          "adjusted_close": 639.7528076171875
+        },
+        {
+          "date": "2026-03-27",
+          "close": 634.0900268554688,
+          "adjusted_close": 628.8438110351562
+        },
+        {
+          "date": "2026-03-30",
+          "close": 631.969970703125,
+          "adjusted_close": 626.7412719726562
+        },
+        {
+          "date": "2026-03-31",
+          "close": 650.3400268554688,
+          "adjusted_close": 644.9593505859375
+        },
+        {
+          "date": "2026-04-01",
+          "close": 655.239990234375,
+          "adjusted_close": 649.8187866210938
+        },
+        {
+          "date": "2026-04-02",
+          "close": 655.8300170898438,
+          "adjusted_close": 650.4039306640625
+        },
+        {
+          "date": "2026-04-06",
+          "close": 658.9299926757812,
+          "adjusted_close": 653.4782104492188
+        },
+        {
+          "date": "2026-04-07",
+          "close": 659.219970703125,
+          "adjusted_close": 653.765869140625
+        },
+        {
+          "date": "2026-04-08",
+          "close": 676.010009765625,
+          "adjusted_close": 670.4169311523438
+        },
+        {
+          "date": "2026-04-09",
+          "close": 679.9099731445312,
+          "adjusted_close": 674.2846069335938
+        },
+        {
+          "date": "2026-04-10",
+          "close": 679.4600219726562,
+          "adjusted_close": 673.83837890625
+        },
+        {
+          "date": "2026-04-13",
+          "close": 686.0999755859375,
+          "adjusted_close": 680.4234619140625
+        },
+        {
+          "date": "2026-04-14",
+          "close": 694.4600219726562,
+          "adjusted_close": 688.71435546875
+        },
+        {
+          "date": "2026-04-15",
+          "close": 699.9400024414062,
+          "adjusted_close": 694.1489868164062
+        },
+        {
+          "date": "2026-04-16",
+          "close": 701.6599731445312,
+          "adjusted_close": 695.8546752929688
+        },
+        {
+          "date": "2026-04-17",
+          "close": 710.1400146484375,
+          "adjusted_close": 704.2645874023438
+        },
+        {
+          "date": "2026-04-20",
+          "close": 708.719970703125,
+          "adjusted_close": 702.8562622070312
+        },
+        {
+          "date": "2026-04-21",
+          "close": 704.0800170898438,
+          "adjusted_close": 698.2547607421875
+        },
+        {
+          "date": "2026-04-22",
+          "close": 711.2100219726562,
+          "adjusted_close": 705.3257446289062
+        },
+        {
+          "date": "2026-04-23",
+          "close": 708.4500122070312,
+          "adjusted_close": 702.5885620117188
+        },
+        {
+          "date": "2026-04-24",
+          "close": 713.9400024414062,
+          "adjusted_close": 708.0331420898438
+        },
+        {
+          "date": "2026-04-27",
+          "close": 715.1699829101562,
+          "adjusted_close": 709.2529296875
+        },
+        {
+          "date": "2026-04-28",
+          "close": 711.6900024414062,
+          "adjusted_close": 705.8017578125
+        },
+        {
+          "date": "2026-04-29",
+          "close": 711.5800170898438,
+          "adjusted_close": 705.692626953125
+        },
+        {
+          "date": "2026-04-30",
+          "close": 718.6599731445312,
+          "adjusted_close": 712.7139892578125
+        },
+        {
+          "date": "2026-05-01",
+          "close": 720.6500244140625,
+          "adjusted_close": 714.6876220703125
+        },
+        {
+          "date": "2026-05-04",
+          "close": 718.010009765625,
+          "adjusted_close": 712.0695190429688
+        },
+        {
+          "date": "2026-05-05",
+          "close": 723.77001953125,
+          "adjusted_close": 717.7817993164062
+        },
+        {
+          "date": "2026-05-06",
+          "close": 733.8300170898438,
+          "adjusted_close": 727.7586059570312
+        },
+        {
+          "date": "2026-05-07",
+          "close": 731.5800170898438,
+          "adjusted_close": 725.5271606445312
+        },
+        {
+          "date": "2026-05-08",
+          "close": 737.6199951171875,
+          "adjusted_close": 731.5172119140625
+        },
+        {
+          "date": "2026-05-11",
+          "close": 739.2999877929688,
+          "adjusted_close": 733.1832885742188
+        },
+        {
+          "date": "2026-05-12",
+          "close": 738.1799926757812,
+          "adjusted_close": 732.0725708007812
+        },
+        {
+          "date": "2026-05-13",
+          "close": 742.3099975585938,
+          "adjusted_close": 736.1683959960938
+        },
+        {
+          "date": "2026-05-14",
+          "close": 748.1699829101562,
+          "adjusted_close": 741.9799194335938
+        },
+        {
+          "date": "2026-05-15",
+          "close": 739.1699829101562,
+          "adjusted_close": 733.0543823242188
+        },
+        {
+          "date": "2026-05-18",
+          "close": 738.6500244140625,
+          "adjusted_close": 732.5386962890625
+        },
+        {
+          "date": "2026-05-19",
+          "close": 733.72998046875,
+          "adjusted_close": 727.6593627929688
+        },
+        {
+          "date": "2026-05-20",
+          "close": 741.25,
+          "adjusted_close": 735.1171875
+        },
+        {
+          "date": "2026-05-21",
+          "close": 742.719970703125,
+          "adjusted_close": 736.5750122070312
+        },
+        {
+          "date": "2026-05-22",
+          "close": 745.6400146484375,
+          "adjusted_close": 739.4708862304688
+        },
+        {
+          "date": "2026-05-26",
+          "close": 750.5900268554688,
+          "adjusted_close": 744.3798828125
+        },
+        {
+          "date": "2026-05-27",
+          "close": 750.4600219726562,
+          "adjusted_close": 744.2509765625
+        },
+        {
+          "date": "2026-05-28",
+          "close": 754.5999755859375,
+          "adjusted_close": 748.356689453125
+        },
+        {
+          "date": "2026-05-29",
+          "close": 756.47998046875,
+          "adjusted_close": 750.2211303710938
+        },
+        {
+          "date": "2026-06-01",
+          "close": 758.5399780273438,
+          "adjusted_close": 752.2640991210938
+        },
+        {
+          "date": "2026-06-02",
+          "close": 759.5700073242188,
+          "adjusted_close": 753.28564453125
+        },
+        {
+          "date": "2026-06-03",
+          "close": 754.239990234375,
+          "adjusted_close": 747.9996948242188
+        },
+        {
+          "date": "2026-06-04",
+          "close": 757.0900268554688,
+          "adjusted_close": 750.826171875
+        },
+        {
+          "date": "2026-06-05",
+          "close": 737.5499877929688,
+          "adjusted_close": 731.4478149414062
+        },
+        {
+          "date": "2026-06-08",
+          "close": 739.219970703125,
+          "adjusted_close": 733.10400390625
+        },
+        {
+          "date": "2026-06-09",
+          "close": 737.0499877929688,
+          "adjusted_close": 730.951904296875
+        },
+        {
+          "date": "2026-06-10",
+          "close": 725.4299926757812,
+          "adjusted_close": 719.4280395507812
+        },
+        {
+          "date": "2026-06-11",
+          "close": 737.760009765625,
+          "adjusted_close": 731.6560668945312
+        },
+        {
+          "date": "2026-06-12",
+          "close": 741.75,
+          "adjusted_close": 735.613037109375
+        },
+        {
+          "date": "2026-06-15",
+          "close": 754.8300170898438,
+          "adjusted_close": 748.5847778320312
+        },
+        {
+          "date": "2026-06-16",
+          "close": 750.3300170898438,
+          "adjusted_close": 744.1220703125
+        },
+        {
+          "date": "2026-06-17",
+          "close": 740.9600219726562,
+          "adjusted_close": 734.8296508789062
+        },
+        {
+          "date": "2026-06-18",
+          "close": 746.739990234375,
+          "adjusted_close": 742.4696044921875
+        },
+        {
+          "date": "2026-06-22",
+          "close": 744.3900146484375,
+          "adjusted_close": 740.133056640625
+        },
+        {
+          "date": "2026-06-23",
+          "close": 733.5800170898438,
+          "adjusted_close": 729.3848876953125
+        },
+        {
+          "date": "2026-06-24",
+          "close": 733.239990234375,
+          "adjusted_close": 729.0468139648438
+        },
+        {
+          "date": "2026-06-25",
+          "close": 734.2999877929688,
+          "adjusted_close": 730.1007690429688
+        },
+        {
+          "date": "2026-06-26",
+          "close": 728.989990234375,
+          "adjusted_close": 724.8211059570312
+        },
+        {
+          "date": "2026-06-29",
+          "close": 741.0,
+          "adjusted_close": 736.762451171875
+        },
+        {
+          "date": "2026-06-30",
+          "close": 746.77001953125,
+          "adjusted_close": 742.49951171875
+        },
+        {
+          "date": "2026-07-01",
+          "close": 745.760009765625,
+          "adjusted_close": 741.4951782226562
+        },
+        {
+          "date": "2026-07-02",
+          "close": 744.780029296875,
+          "adjusted_close": 740.5208740234375
+        },
+        {
+          "date": "2026-07-06",
+          "close": 751.280029296875,
+          "adjusted_close": 746.983642578125
+        },
+        {
+          "date": "2026-07-07",
+          "close": 747.7100219726562,
+          "adjusted_close": 743.4341430664062
+        },
+        {
+          "date": "2026-07-08",
+          "close": 745.4000244140625,
+          "adjusted_close": 741.1373291015625
+        },
+        {
+          "date": "2026-07-09",
+          "close": 751.7100219726562,
+          "adjusted_close": 747.4112548828125
+        },
+        {
+          "date": "2026-07-10",
+          "close": 754.9500122070312,
+          "adjusted_close": 750.6326904296875
+        },
+        {
+          "date": "2026-07-13",
+          "close": 749.1699829101562,
+          "adjusted_close": 744.8857421875
+        },
+        {
+          "date": "2026-07-14",
+          "close": 751.8300170898438,
+          "adjusted_close": 747.530517578125
+        },
+        {
+          "date": "2026-07-15",
+          "close": 754.8099975585938,
+          "adjusted_close": 750.4934692382812
+        },
+        {
+          "date": "2026-07-16",
+          "close": 750.719970703125,
+          "adjusted_close": 746.4268188476562
+        },
+        {
+          "date": "2026-07-17",
+          "close": 743.2899780273438,
+          "adjusted_close": 739.039306640625
+        },
+        {
+          "date": "2026-07-20",
+          "close": 742.0900268554688,
+          "adjusted_close": 737.8462524414062
+        },
+        {
+          "date": "2026-07-21",
+          "close": 748.280029296875,
+          "adjusted_close": 744.0008544921875
+        },
+        {
+          "date": "2026-07-22",
+          "close": 747.4099731445312,
+          "adjusted_close": 743.1358032226562
+        },
+        {
+          "date": "2026-07-23",
+          "close": 738.1799926757812,
+          "adjusted_close": 733.9585571289062
+        },
+        {
+          "date": "2026-07-24",
+          "close": 738.9299926757812,
+          "adjusted_close": 734.7042846679688
+        },
+        {
+          "date": "2026-07-27",
+          "close": 739.0900268554688,
+          "adjusted_close": 734.8634033203125
+        },
+        {
+          "date": "2026-07-28",
+          "close": 740.8599853515625,
+          "adjusted_close": 736.6232299804688
+        },
+        {
+          "date": "2026-07-29",
+          "close": 729.4600219726562,
+          "adjusted_close": 725.2884521484375
+        },
+        {
+          "date": "2026-07-30",
+          "close": 741.6900024414062,
+          "adjusted_close": 737.448486328125
+        },
+        {
+          "date": "2026-07-31",
+          "close": 747.030029296875,
+          "adjusted_close": 742.7579956054688
+        },
+        {
+          "date": "2026-08-03",
+          "close": 757.6699829101562,
+          "adjusted_close": 753.3370971679688
+        },
+        {
+          "date": "2026-08-04",
+          "close": 771.3300170898438,
+          "adjusted_close": 766.9190063476562
+        },
+        {
+          "date": "2026-08-05",
+          "close": 769.7899780273438,
+          "adjusted_close": 765.3877563476562
+        },
+        {
+          "date": "2026-08-06",
+          "close": 768.5599975585938,
+          "adjusted_close": 764.164794921875
+        },
+        {
+          "date": "2026-08-07",
+          "close": 773.260009765625,
+          "adjusted_close": 768.8379516601562
+        },
+        {
+          "date": "2026-08-10",
+          "close": 773.030029296875,
+          "adjusted_close": 768.6092529296875
+        },
+        {
+          "date": "2026-08-11",
+          "close": 770.5599975585938,
+          "adjusted_close": 766.1533813476562
+        },
+        {
+          "date": "2026-08-12",
+          "close": 772.489990234375,
+          "adjusted_close": 768.0723266601562
+        },
+        {
+          "date": "2026-08-13",
+          "close": 777.8800048828125,
+          "adjusted_close": 773.4315185546875
+        },
+        {
+          "date": "2026-08-14",
+          "close": 776.3400268554688,
+          "adjusted_close": 771.9003295898438
+        },
+        {
+          "date": "2026-08-17",
+          "close": 772.6699829101562,
+          "adjusted_close": 768.2513427734375
+        },
+        {
+          "date": "2026-08-18",
+          "close": 767.4500122070312,
+          "adjusted_close": 763.0612182617188
+        },
+        {
+          "date": "2026-08-19",
+          "close": 769.0599975585938,
+          "adjusted_close": 764.6619873046875
+        },
+        {
+          "date": "2026-08-20",
+          "close": 762.5999755859375,
+          "adjusted_close": 758.2388916015625
+        },
+        {
+          "date": "2026-08-21",
+          "close": 765.719970703125,
+          "adjusted_close": 761.341064453125
+        },
+        {
+          "date": "2026-08-24",
+          "close": 763.469970703125,
+          "adjusted_close": 759.1038818359375
+        },
+        {
+          "date": "2026-08-25",
+          "close": 765.9099731445312,
+          "adjusted_close": 761.5299682617188
+        },
+        {
+          "date": "2026-08-26",
+          "close": 766.0800170898438,
+          "adjusted_close": 761.698974609375
+        },
+        {
+          "date": "2026-08-27",
+          "close": 771.0999755859375,
+          "adjusted_close": 766.6902465820312
+        },
+        {
+          "date": "2026-08-28",
+          "close": 769.3499755859375,
+          "adjusted_close": 764.9502563476562
+        },
+        {
+          "date": "2026-08-31",
+          "close": 767.0499877929688,
+          "adjusted_close": 762.6634521484375
+        },
+        {
+          "date": "2026-09-01",
+          "close": 761.780029296875,
+          "adjusted_close": 757.423583984375
+        },
+        {
+          "date": "2026-09-02",
+          "close": 765.1599731445312,
+          "adjusted_close": 760.7842407226562
+        },
+        {
+          "date": "2026-09-03",
+          "close": 773.1699829101562,
+          "adjusted_close": 768.7484741210938
+        },
+        {
+          "date": "2026-09-04",
+          "close": 770.1900024414062,
+          "adjusted_close": 765.7855224609375
+        },
+        {
+          "date": "2026-09-08",
+          "close": 765.9600219726562,
+          "adjusted_close": 761.5797119140625
+        },
+        {
+          "date": "2026-09-09",
+          "close": 762.4000244140625,
+          "adjusted_close": 758.0400390625
+        },
+        {
+          "date": "2026-09-10",
+          "close": 757.8300170898438,
+          "adjusted_close": 753.4962158203125
+        },
+        {
+          "date": "2026-09-11",
+          "close": 764.2899780273438,
+          "adjusted_close": 759.9192504882812
+        },
+        {
+          "date": "2026-09-14",
+          "close": 760.8800048828125,
+          "adjusted_close": 756.5287475585938
+        },
+        {
+          "date": "2026-09-15",
+          "close": 757.3900146484375,
+          "adjusted_close": 753.0587158203125
+        },
+        {
+          "date": "2026-09-16",
+          "close": 754.0499877929688,
+          "adjusted_close": 749.73779296875
+        },
+        {
+          "date": "2026-09-17",
+          "close": 762.5999755859375,
+          "adjusted_close": 758.2388916015625
+        },
+        {
+          "date": "2026-09-18",
+          "close": 761.6900024414062,
+          "adjusted_close": 759.2147216796875
+        },
+        {
+          "date": "2026-09-21",
+          "close": 773.5,
+          "adjusted_close": 770.986328125
+        },
+        {
+          "date": "2026-09-22",
+          "close": 773.3800048828125,
+          "adjusted_close": 770.8667602539062
+        },
+        {
+          "date": "2026-09-23",
+          "close": 767.8099975585938,
+          "adjusted_close": 765.3148193359375
+        },
+        {
+          "date": "2026-09-24",
+          "close": 767.1799926757812,
+          "adjusted_close": 764.6868896484375
+        },
+        {
+          "date": "2026-09-25",
+          "close": 771.3499755859375,
+          "adjusted_close": 768.8433227539062
+        },
+        {
+          "date": "2026-09-28",
+          "close": 765.6099853515625,
+          "adjusted_close": 763.1220092773438
+        },
+        {
+          "date": "2026-09-29",
+          "close": 764.2000122070312,
+          "adjusted_close": 761.7166137695312
+        },
+        {
+          "date": "2026-09-30",
+          "close": 762.6300048828125,
+          "adjusted_close": 760.1516723632812
+        },
+        {
+          "date": "2026-10-01",
+          "close": 763.989990234375,
+          "adjusted_close": 761.5072631835938
+        },
+        {
+          "date": "2026-10-02",
+          "close": 769.6400146484375,
+          "adjusted_close": 767.138916015625
+        },
+        {
+          "date": "2026-10-05",
+          "close": 774.8300170898438,
+          "adjusted_close": 772.3120727539062
+        },
+        {
+          "date": "2026-10-06",
+          "close": 779.0900268554688,
+          "adjusted_close": 776.5582275390625
+        },
+        {
+          "date": "2026-10-07",
+          "close": 777.219970703125,
+          "adjusted_close": 774.6942138671875
+        },
+        {
+          "date": "2026-10-08",
+          "close": 773.9299926757812,
+          "adjusted_close": 771.4149780273438
+        },
+        {
+          "date": "2026-10-09",
+          "close": 778.5700073242188,
+          "adjusted_close": 776.0398559570312
+        },
+        {
+          "date": "2026-10-12",
+          "close": 778.0999755859375,
+          "adjusted_close": 775.5713500976562
+        },
+        {
+          "date": "2026-10-13",
+          "close": 778.010009765625,
+          "adjusted_close": 775.481689453125
+        },
+        {
+          "date": "2026-10-14",
+          "close": 769.5999755859375,
+          "adjusted_close": 767.0989990234375
+        },
+        {
+          "date": "2026-10-15",
+          "close": 771.7899780273438,
+          "adjusted_close": 769.2818603515625
+        },
+        {
+          "date": "2026-10-16",
+          "close": 763.25,
+          "adjusted_close": 760.7696533203125
+        },
+        {
+          "date": "2026-10-19",
+          "close": 766.47998046875,
+          "adjusted_close": 763.9891357421875
+        },
+        {
+          "date": "2026-10-20",
+          "close": 769.0499877929688,
+          "adjusted_close": 766.55078125
+        },
+        {
+          "date": "2026-10-21",
+          "close": 773.0900268554688,
+          "adjusted_close": 770.5776977539062
+        },
+        {
+          "date": "2026-10-22",
+          "close": 763.9600219726562,
+          "adjusted_close": 761.4773559570312
+        },
+        {
+          "date": "2026-10-23",
+          "close": 759.969970703125,
+          "adjusted_close": 757.5003051757812
+        },
+        {
+          "date": "2026-10-26",
+          "close": 765.3699951171875,
+          "adjusted_close": 762.8827514648438
+        },
+        {
+          "date": "2026-10-27",
+          "close": 769.6599731445312,
+          "adjusted_close": 767.1588134765625
+        },
+        {
+          "date": "2026-10-28",
+          "close": 772.3099975585938,
+          "adjusted_close": 769.8002319335938
+        },
+        {
+          "date": "2026-10-29",
+          "close": 769.3599853515625,
+          "adjusted_close": 766.8598022460938
+        },
+        {
+          "date": "2026-10-30",
+          "close": 755.719970703125,
+          "adjusted_close": 753.2640991210938
+        },
+        {
+          "date": "2026-11-02",
+          "close": 752.0999755859375,
+          "adjusted_close": 749.6558837890625
+        },
+        {
+          "date": "2026-11-03",
+          "close": 754.3499755859375,
+          "adjusted_close": 751.8985595703125
+        },
+        {
+          "date": "2026-11-04",
+          "close": 766.8099975585938,
+          "adjusted_close": 764.318115234375
+        },
+        {
+          "date": "2026-11-05",
+          "close": 733.0,
+          "adjusted_close": 730.6179809570312
+        },
+        {
+          "date": "2026-11-06",
+          "close": 735.2899780273438,
+          "adjusted_close": 732.9005126953125
+        },
+        {
+          "date": "2026-11-09",
+          "close": 752.6900024414062,
+          "adjusted_close": 750.2439575195312
+        },
+        {
+          "date": "2026-11-10",
+          "close": 749.9199829101562,
+          "adjusted_close": 747.4829711914062
+        },
+        {
+          "date": "2026-11-11",
+          "close": 759.8099975585938,
+          "adjusted_close": 757.3408203125
+        },
+        {
+          "date": "2026-11-12",
+          "close": 757.1199951171875,
+          "adjusted_close": 754.6596069335938
+        },
+        {
+          "date": "2026-11-13",
+          "close": 754.3699951171875,
+          "adjusted_close": 751.9185180664062
+        },
+        {
+          "date": "2026-11-16",
+          "close": 739.9500122070312,
+          "adjusted_close": 737.54541015625
+        },
+        {
+          "date": "2026-11-17",
+          "close": 732.4400024414062,
+          "adjusted_close": 730.059814453125
+        },
+        {
+          "date": "2026-11-18",
+          "close": 730.2000122070312,
+          "adjusted_close": 727.8270874023438
+        },
+        {
+          "date": "2026-11-19",
+          "close": 715.8699951171875,
+          "adjusted_close": 713.5436401367188
+        },
+        {
+          "date": "2026-11-20",
+          "close": 689.8099975585938,
+          "adjusted_close": 687.5682983398438
+        },
+        {
+          "date": "2026-11-23",
+          "close": 722.2899780273438,
+          "adjusted_close": 719.9427490234375
+        },
+        {
+          "date": "2026-11-24",
+          "close": 718.780029296875,
+          "adjusted_close": 716.4442138671875
+        },
+        {
+          "date": "2026-11-25",
+          "close": 716.7000122070312,
+          "adjusted_close": 714.3709716796875
+        },
+        {
+          "date": "2026-11-27",
+          "close": 728.3200073242188,
+          "adjusted_close": 725.9531860351562
+        },
+        {
+          "date": "2026-11-30",
+          "close": 732.9199829101562,
+          "adjusted_close": 730.5382080078125
+        },
+        {
+          "date": "2026-12-01",
+          "close": 739.0499877929688,
+          "adjusted_close": 736.6483154296875
+        },
+        {
+          "date": "2026-12-02",
+          "close": 738.8599853515625,
+          "adjusted_close": 736.4589233398438
+        },
+        {
+          "date": "2026-12-03",
+          "close": 739.1799926757812,
+          "adjusted_close": 736.7778930664062
+        },
+        {
+          "date": "2026-12-04",
+          "close": 728.0800170898438,
+          "adjusted_close": 725.7139892578125
+        },
+        {
+          "date": "2026-12-07",
+          "close": 721.1400146484375,
+          "adjusted_close": 718.7965087890625
+        },
+        {
+          "date": "2026-12-08",
+          "close": 724.3599853515625,
+          "adjusted_close": 722.0060424804688
+        },
+        {
+          "date": "2026-12-09",
+          "close": 724.75,
+          "adjusted_close": 722.394775390625
+        },
+        {
+          "date": "2026-12-10",
+          "close": 703.5,
+          "adjusted_close": 701.2138061523438
+        },
+        {
+          "date": "2026-12-11",
+          "close": 705.2899780273438,
+          "adjusted_close": 702.9979858398438
+        },
+        {
+          "date": "2026-12-14",
+          "close": 697.4299926757812,
+          "adjusted_close": 695.16357421875
+        },
+        {
+          "date": "2026-12-15",
+          "close": 688.5700073242188,
+          "adjusted_close": 686.3323364257812
+        },
+        {
+          "date": "2026-12-16",
+          "close": 696.1500244140625,
+          "adjusted_close": 693.8877563476562
+        },
+        {
+          "date": "2026-12-17",
+          "close": 719.1400146484375,
+          "adjusted_close": 716.8030395507812
+        },
+        {
+          "date": "2026-12-18",
+          "close": 727.3900146484375,
+          "adjusted_close": 727.3900146484375
+        },
+        {
+          "date": "2026-12-21",
+          "close": 731.47998046875,
+          "adjusted_close": 731.47998046875
+        },
+        {
+          "date": "2026-12-22",
+          "close": 728.7000122070312,
+          "adjusted_close": 728.7000122070312
+        },
+        {
+          "date": "2026-12-23",
+          "close": 734.4400024414062,
+          "adjusted_close": 734.4400024414062
+        },
+        {
+          "date": "2026-12-24",
+          "close": 740.22998046875,
+          "adjusted_close": 740.22998046875
+        }
+      ]
+    },
+    "QQQ": {
+      "reference_basis": "RUNNING_RAW_CLOSE_HIGH",
+      "reference_label": "종가 기준 최고점",
+      "current_close": 680.8400268554688,
+      "current_adjusted_close": 680.8400268554688,
+      "running_high_close": 759.6599731445312,
+      "running_high_date": "2026-10-06",
+      "drawdown_from_running_high": -0.10375687686004542,
+      "strategy_price_basis": "ADJUSTED_CLOSE_ATH",
+      "running_high_adjusted_close": 758.3365478515625,
+      "running_high_adjusted_date": "2026-10-06",
+      "drawdown_from_adjusted_high": -0.10219278131279386,
+      "ath_steps_adjusted": [
+        {
+          "date": "1999-03-10",
+          "adjusted_ath": 42.90738296508789
+        },
+        {
+          "date": "1999-03-11",
+          "adjusted_ath": 43.117454528808594
+        },
+        {
+          "date": "1999-03-15",
+          "adjusted_ath": 43.275001525878906
+        },
+        {
+          "date": "1999-03-16",
+          "adjusted_ath": 43.642635345458984
+        },
+        {
+          "date": "1999-03-18",
+          "adjusted_ath": 44.167816162109375
+        },
+        {
+          "date": "1999-03-29",
+          "adjusted_ath": 45.06064224243164
+        },
+        {
+          "date": "1999-04-05",
+          "adjusted_ath": 46.636207580566406
+        },
+        {
+          "date": "1999-04-06",
+          "adjusted_ath": 46.728092193603516
+        },
+        {
+          "date": "1999-04-09",
+          "adjusted_ath": 46.89876937866211
+        },
+        {
+          "date": "1999-04-26",
+          "adjusted_ath": 47.54867935180664
+        },
+        {
+          "date": "1999-06-21",
+          "adjusted_ath": 47.653724670410156
+        },
+        {
+          "date": "1999-06-29",
+          "adjusted_ath": 47.686546325683594
+        },
+        {
+          "date": "1999-06-30",
+          "adjusted_ath": 48.421791076660156
+        },
+        {
+          "date": "1999-07-01",
+          "adjusted_ath": 48.75004196166992
+        },
+        {
+          "date": "1999-07-02",
+          "adjusted_ath": 49.36713790893555
+        },
+        {
+          "date": "1999-07-08",
+          "adjusted_ath": 49.78728103637695
+        },
+        {
+          "date": "1999-07-09",
+          "adjusted_ath": 50.28619384765625
+        },
+        {
+          "date": "1999-07-14",
+          "adjusted_ath": 50.634124755859375
+        },
+        {
+          "date": "1999-07-15",
+          "adjusted_ath": 51.10023498535156
+        },
+        {
+          "date": "1999-07-16",
+          "adjusted_ath": 51.57286834716797
+        },
+        {
+          "date": "1999-08-25",
+          "adjusted_ath": 51.67792892456055
+        },
+        {
+          "date": "1999-09-03",
+          "adjusted_ath": 52.649513244628906
+        },
+        {
+          "date": "1999-09-10",
+          "adjusted_ath": 53.04338836669922
+        },
+        {
+          "date": "1999-09-17",
+          "adjusted_ath": 53.20095443725586
+        },
+        {
+          "date": "1999-09-20",
+          "adjusted_ath": 53.3256950378418
+        },
+        {
+          "date": "1999-10-08",
+          "adjusted_ath": 53.575164794921875
+        },
+        {
+          "date": "1999-10-11",
+          "adjusted_ath": 54.33008575439453
+        },
+        {
+          "date": "1999-10-29",
+          "adjusted_ath": 55.24917221069336
+        },
+        {
+          "date": "1999-11-03",
+          "adjusted_ath": 56.08945846557617
+        },
+        {
+          "date": "1999-11-04",
+          "adjusted_ath": 56.71967697143555
+        },
+        {
+          "date": "1999-11-05",
+          "adjusted_ath": 57.297386169433594
+        },
+        {
+          "date": "1999-11-08",
+          "adjusted_ath": 58.45277786254883
+        },
+        {
+          "date": "1999-11-10",
+          "adjusted_ath": 58.82042694091797
+        },
+        {
+          "date": "1999-11-11",
+          "adjusted_ath": 59.87078094482422
+        },
+        {
+          "date": "1999-11-12",
+          "adjusted_ath": 60.65855407714844
+        },
+        {
+          "date": "1999-11-16",
+          "adjusted_ath": 62.076541900634766
+        },
+        {
+          "date": "1999-11-18",
+          "adjusted_ath": 63.11372756958008
+        },
+        {
+          "date": "1999-11-19",
+          "adjusted_ath": 63.678382873535156
+        },
+        {
+          "date": "1999-11-24",
+          "adjusted_ath": 65.07007598876953
+        },
+        {
+          "date": "1999-11-26",
+          "adjusted_ath": 65.28016662597656
+        },
+        {
+          "date": "1999-12-03",
+          "adjusted_ath": 66.48804473876953
+        },
+        {
+          "date": "1999-12-06",
+          "adjusted_ath": 67.09200286865234
+        },
+        {
+          "date": "1999-12-10",
+          "adjusted_ath": 67.14452362060547
+        },
+        {
+          "date": "1999-12-13",
+          "adjusted_ath": 68.05704498291016
+        },
+        {
+          "date": "1999-12-15",
+          "adjusted_ath": 68.11612701416016
+        },
+        {
+          "date": "1999-12-16",
+          "adjusted_ath": 69.79671478271484
+        },
+        {
+          "date": "1999-12-17",
+          "adjusted_ath": 70.40070343017578
+        },
+        {
+          "date": "1999-12-20",
+          "adjusted_ath": 71.31973266601562
+        },
+        {
+          "date": "1999-12-21",
+          "adjusted_ath": 75.15353393554688
+        },
+        {
+          "date": "1999-12-23",
+          "adjusted_ath": 75.81004333496094
+        },
+        {
+          "date": "1999-12-29",
+          "adjusted_ath": 77.72698974609375
+        },
+        {
+          "date": "2000-01-03",
+          "adjusted_ath": 79.61762237548828
+        },
+        {
+          "date": "2000-01-19",
+          "adjusted_ath": 80.66799926757812
+        },
+        {
+          "date": "2000-01-21",
+          "adjusted_ath": 80.87808227539062
+        },
+        {
+          "date": "2000-02-03",
+          "adjusted_ath": 81.08812713623047
+        },
+        {
+          "date": "2000-02-04",
+          "adjusted_ath": 81.63960266113281
+        },
+        {
+          "date": "2000-02-07",
+          "adjusted_ath": 82.76871490478516
+        },
+        {
+          "date": "2000-02-08",
+          "adjusted_ath": 86.23490905761719
+        },
+        {
+          "date": "2000-02-23",
+          "adjusted_ath": 87.60041046142578
+        },
+        {
+          "date": "2000-02-24",
+          "adjusted_ath": 89.49110412597656
+        },
+        {
+          "date": "2000-02-29",
+          "adjusted_ath": 89.70110321044922
+        },
+        {
+          "date": "2000-03-01",
+          "adjusted_ath": 90.4363784790039
+        },
+        {
+          "date": "2000-03-03",
+          "adjusted_ath": 93.32492065429688
+        },
+        {
+          "date": "2000-03-06",
+          "adjusted_ath": 94.06017303466797
+        },
+        {
+          "date": "2000-03-09",
+          "adjusted_ath": 96.6335220336914
+        },
+        {
+          "date": "2000-03-23",
+          "adjusted_ath": 97.47380065917969
+        },
+        {
+          "date": "2000-03-24",
+          "adjusted_ath": 98.78678894042969
+        },
+        {
+          "date": "2000-03-27",
+          "adjusted_ath": 98.94428253173828
+        },
+        {
+          "date": "2015-02-20",
+          "adjusted_ath": 99.3089599609375
+        },
+        {
+          "date": "2015-02-23",
+          "adjusted_ath": 99.40970611572266
+        },
+        {
+          "date": "2015-02-24",
+          "adjusted_ath": 99.48299407958984
+        },
+        {
+          "date": "2015-02-26",
+          "adjusted_ath": 99.73949432373047
+        },
+        {
+          "date": "2015-03-02",
+          "adjusted_ath": 100.19751739501953
+        },
+        {
+          "date": "2015-04-24",
+          "adjusted_ath": 101.49302673339844
+        },
+        {
+          "date": "2015-05-21",
+          "adjusted_ath": 101.52971649169922
+        },
+        {
+          "date": "2015-05-27",
+          "adjusted_ath": 101.87862396240234
+        },
+        {
+          "date": "2015-06-23",
+          "adjusted_ath": 101.95648956298828
+        },
+        {
+          "date": "2015-07-16",
+          "adjusted_ath": 103.01483154296875
+        },
+        {
+          "date": "2015-07-17",
+          "adjusted_ath": 104.53326416015625
+        },
+        {
+          "date": "2015-07-20",
+          "adjusted_ath": 104.8921890258789
+        },
+        {
+          "date": "2015-10-28",
+          "adjusted_ath": 105.18426513671875
+        },
+        {
+          "date": "2015-11-02",
+          "adjusted_ath": 105.7285385131836
+        },
+        {
+          "date": "2015-11-03",
+          "adjusted_ath": 106.09754943847656
+        },
+        {
+          "date": "2015-11-04",
+          "adjusted_ath": 106.1067886352539
+        },
+        {
+          "date": "2015-12-01",
+          "adjusted_ath": 106.23589324951172
+        },
+        {
+          "date": "2016-07-27",
+          "adjusted_ath": 106.62142181396484
+        },
+        {
+          "date": "2016-07-28",
+          "adjusted_ath": 106.99366760253906
+        },
+        {
+          "date": "2016-07-29",
+          "adjusted_ath": 107.22626495361328
+        },
+        {
+          "date": "2016-08-01",
+          "adjusted_ath": 107.79389190673828
+        },
+        {
+          "date": "2016-08-05",
+          "adjusted_ath": 108.66864013671875
+        },
+        {
+          "date": "2016-08-09",
+          "adjusted_ath": 108.79886627197266
+        },
+        {
+          "date": "2016-08-11",
+          "adjusted_ath": 108.9850082397461
+        },
+        {
+          "date": "2016-08-12",
+          "adjusted_ath": 109.0594253540039
+        },
+        {
+          "date": "2016-08-15",
+          "adjusted_ath": 109.52472686767578
+        },
+        {
+          "date": "2016-09-06",
+          "adjusted_ath": 109.66426849365234
+        },
+        {
+          "date": "2016-09-07",
+          "adjusted_ath": 109.72945404052734
+        },
+        {
+          "date": "2016-09-21",
+          "adjusted_ath": 110.21891021728516
+        },
+        {
+          "date": "2016-09-22",
+          "adjusted_ath": 111.09580993652344
+        },
+        {
+          "date": "2016-10-10",
+          "adjusted_ath": 111.21710968017578
+        },
+        {
+          "date": "2016-10-24",
+          "adjusted_ath": 111.5436019897461
+        },
+        {
+          "date": "2016-12-13",
+          "adjusted_ath": 112.37385559082031
+        },
+        {
+          "date": "2016-12-20",
+          "adjusted_ath": 112.79036712646484
+        },
+        {
+          "date": "2016-12-27",
+          "adjusted_ath": 113.04301452636719
+        },
+        {
+          "date": "2017-01-05",
+          "adjusted_ath": 113.08979797363281
+        },
+        {
+          "date": "2017-01-06",
+          "adjusted_ath": 114.08152770996094
+        },
+        {
+          "date": "2017-01-09",
+          "adjusted_ath": 114.45576477050781
+        },
+        {
+          "date": "2017-01-10",
+          "adjusted_ath": 114.70840454101562
+        },
+        {
+          "date": "2017-01-11",
+          "adjusted_ath": 115.01717376708984
+        },
+        {
+          "date": "2017-01-13",
+          "adjusted_ath": 115.23236083984375
+        },
+        {
+          "date": "2017-01-20",
+          "adjusted_ath": 115.31656646728516
+        },
+        {
+          "date": "2017-01-23",
+          "adjusted_ath": 115.41012573242188
+        },
+        {
+          "date": "2017-01-24",
+          "adjusted_ath": 116.18669128417969
+        },
+        {
+          "date": "2017-01-25",
+          "adjusted_ath": 117.35626220703125
+        },
+        {
+          "date": "2017-01-26",
+          "adjusted_ath": 117.4778823852539
+        },
+        {
+          "date": "2017-01-27",
+          "adjusted_ath": 117.70245361328125
+        },
+        {
+          "date": "2017-02-06",
+          "adjusted_ath": 117.7304916381836
+        },
+        {
+          "date": "2017-02-07",
+          "adjusted_ath": 118.160888671875
+        },
+        {
+          "date": "2017-02-08",
+          "adjusted_ath": 118.35736846923828
+        },
+        {
+          "date": "2017-02-09",
+          "adjusted_ath": 118.78778839111328
+        },
+        {
+          "date": "2017-02-10",
+          "adjusted_ath": 119.18074798583984
+        },
+        {
+          "date": "2017-02-13",
+          "adjusted_ath": 119.85440826416016
+        },
+        {
+          "date": "2017-02-14",
+          "adjusted_ath": 120.2566909790039
+        },
+        {
+          "date": "2017-02-15",
+          "adjusted_ath": 120.9677734375
+        },
+        {
+          "date": "2017-02-17",
+          "adjusted_ath": 121.45433044433594
+        },
+        {
+          "date": "2017-02-21",
+          "adjusted_ath": 122.05309295654297
+        },
+        {
+          "date": "2017-02-22",
+          "adjusted_ath": 122.09991455078125
+        },
+        {
+          "date": "2017-03-01",
+          "adjusted_ath": 122.97941589355469
+        },
+        {
+          "date": "2017-03-13",
+          "adjusted_ath": 123.138427734375
+        },
+        {
+          "date": "2017-03-15",
+          "adjusted_ath": 123.59689331054688
+        },
+        {
+          "date": "2017-03-29",
+          "adjusted_ath": 123.99468231201172
+        },
+        {
+          "date": "2017-03-30",
+          "adjusted_ath": 124.20088195800781
+        },
+        {
+          "date": "2017-04-04",
+          "adjusted_ath": 124.23844146728516
+        },
+        {
+          "date": "2017-04-20",
+          "adjusted_ath": 124.31339263916016
+        },
+        {
+          "date": "2017-04-24",
+          "adjusted_ath": 125.78538513183594
+        },
+        {
+          "date": "2017-04-25",
+          "adjusted_ath": 126.69482421875
+        },
+        {
+          "date": "2017-04-27",
+          "adjusted_ath": 127.27611541748047
+        },
+        {
+          "date": "2017-04-28",
+          "adjusted_ath": 127.50115966796875
+        },
+        {
+          "date": "2017-05-01",
+          "adjusted_ath": 128.6355743408203
+        },
+        {
+          "date": "2017-05-02",
+          "adjusted_ath": 128.8512725830078
+        },
+        {
+          "date": "2017-05-05",
+          "adjusted_ath": 128.9543914794922
+        },
+        {
+          "date": "2017-05-08",
+          "adjusted_ath": 129.2356719970703
+        },
+        {
+          "date": "2017-05-09",
+          "adjusted_ath": 129.68572998046875
+        },
+        {
+          "date": "2017-05-10",
+          "adjusted_ath": 129.76071166992188
+        },
+        {
+          "date": "2017-05-12",
+          "adjusted_ath": 129.9482879638672
+        },
+        {
+          "date": "2017-05-15",
+          "adjusted_ath": 130.3607940673828
+        },
+        {
+          "date": "2017-05-16",
+          "adjusted_ath": 130.90457153320312
+        },
+        {
+          "date": "2017-05-24",
+          "adjusted_ath": 131.0545654296875
+        },
+        {
+          "date": "2017-05-25",
+          "adjusted_ath": 132.17030334472656
+        },
+        {
+          "date": "2017-05-26",
+          "adjusted_ath": 132.40467834472656
+        },
+        {
+          "date": "2017-05-30",
+          "adjusted_ath": 132.51719665527344
+        },
+        {
+          "date": "2017-06-01",
+          "adjusted_ath": 132.98602294921875
+        },
+        {
+          "date": "2017-06-02",
+          "adjusted_ath": 134.5048828125
+        },
+        {
+          "date": "2017-06-08",
+          "adjusted_ath": 134.60804748535156
+        },
+        {
+          "date": "2017-07-19",
+          "adjusted_ath": 135.36009216308594
+        },
+        {
+          "date": "2017-07-20",
+          "adjusted_ath": 135.5387725830078
+        },
+        {
+          "date": "2017-07-24",
+          "adjusted_ath": 136.1028594970703
+        },
+        {
+          "date": "2017-07-26",
+          "adjusted_ath": 136.1968231201172
+        },
+        {
+          "date": "2017-08-31",
+          "adjusted_ath": 137.447265625
+        },
+        {
+          "date": "2017-09-12",
+          "adjusted_ath": 137.4660186767578
+        },
+        {
+          "date": "2017-09-13",
+          "adjusted_ath": 137.65406799316406
+        },
+        {
+          "date": "2017-10-05",
+          "adjusted_ath": 138.93524169921875
+        },
+        {
+          "date": "2017-10-06",
+          "adjusted_ath": 139.12368774414062
+        },
+        {
+          "date": "2017-10-11",
+          "adjusted_ath": 139.4817352294922
+        },
+        {
+          "date": "2017-10-13",
+          "adjusted_ath": 139.76438903808594
+        },
+        {
+          "date": "2017-10-16",
+          "adjusted_ath": 140.24493408203125
+        },
+        {
+          "date": "2017-10-17",
+          "adjusted_ath": 140.4239501953125
+        },
+        {
+          "date": "2017-10-27",
+          "adjusted_ath": 142.49673461914062
+        },
+        {
+          "date": "2017-10-30",
+          "adjusted_ath": 142.81712341308594
+        },
+        {
+          "date": "2017-10-31",
+          "adjusted_ath": 143.35406494140625
+        },
+        {
+          "date": "2017-11-03",
+          "adjusted_ath": 144.40940856933594
+        },
+        {
+          "date": "2017-11-06",
+          "adjusted_ath": 144.8993377685547
+        },
+        {
+          "date": "2017-11-07",
+          "adjusted_ath": 144.98411560058594
+        },
+        {
+          "date": "2017-11-08",
+          "adjusted_ath": 145.5682373046875
+        },
+        {
+          "date": "2017-11-16",
+          "adjusted_ath": 145.60594177246094
+        },
+        {
+          "date": "2017-11-21",
+          "adjusted_ath": 146.51046752929688
+        },
+        {
+          "date": "2017-11-22",
+          "adjusted_ath": 146.68948364257812
+        },
+        {
+          "date": "2017-11-24",
+          "adjusted_ath": 147.22653198242188
+        },
+        {
+          "date": "2017-11-28",
+          "adjusted_ath": 147.53749084472656
+        },
+        {
+          "date": "2017-12-15",
+          "adjusted_ath": 148.53614807128906
+        },
+        {
+          "date": "2017-12-18",
+          "adjusted_ath": 149.78146362304688
+        },
+        {
+          "date": "2018-01-03",
+          "adjusted_ath": 151.0939178466797
+        },
+        {
+          "date": "2018-01-04",
+          "adjusted_ath": 151.35830688476562
+        },
+        {
+          "date": "2018-01-05",
+          "adjusted_ath": 152.87843322753906
+        },
+        {
+          "date": "2018-01-08",
+          "adjusted_ath": 153.47317504882812
+        },
+        {
+          "date": "2018-01-09",
+          "adjusted_ath": 153.48257446289062
+        },
+        {
+          "date": "2018-01-11",
+          "adjusted_ath": 154.17185974121094
+        },
+        {
+          "date": "2018-01-12",
+          "adjusted_ath": 155.30484008789062
+        },
+        {
+          "date": "2018-01-17",
+          "adjusted_ath": 156.53221130371094
+        },
+        {
+          "date": "2018-01-18",
+          "adjusted_ath": 156.5605926513672
+        },
+        {
+          "date": "2018-01-19",
+          "adjusted_ath": 157.0515594482422
+        },
+        {
+          "date": "2018-01-22",
+          "adjusted_ath": 158.732177734375
+        },
+        {
+          "date": "2018-01-23",
+          "adjusted_ath": 160.0445556640625
+        },
+        {
+          "date": "2018-01-26",
+          "adjusted_ath": 161.38522338867188
+        },
+        {
+          "date": "2018-03-09",
+          "adjusted_ath": 163.49073791503906
+        },
+        {
+          "date": "2018-03-12",
+          "adjusted_ath": 164.35934448242188
+        },
+        {
+          "date": "2018-06-04",
+          "adjusted_ath": 164.83407592773438
+        },
+        {
+          "date": "2018-06-05",
+          "adjusted_ath": 165.3447265625
+        },
+        {
+          "date": "2018-06-06",
+          "adjusted_ath": 166.30929565429688
+        },
+        {
+          "date": "2018-06-14",
+          "adjusted_ath": 167.95477294921875
+        },
+        {
+          "date": "2018-06-20",
+          "adjusted_ath": 167.98260498046875
+        },
+        {
+          "date": "2018-07-10",
+          "adjusted_ath": 168.04893493652344
+        },
+        {
+          "date": "2018-07-12",
+          "adjusted_ath": 170.07708740234375
+        },
+        {
+          "date": "2018-07-13",
+          "adjusted_ath": 170.2191925048828
+        },
+        {
+          "date": "2018-07-17",
+          "adjusted_ath": 170.84469604492188
+        },
+        {
+          "date": "2018-07-24",
+          "adjusted_ath": 170.8731231689453
+        },
+        {
+          "date": "2018-07-25",
+          "adjusted_ath": 173.2613983154297
+        },
+        {
+          "date": "2018-08-27",
+          "adjusted_ath": 174.70188903808594
+        },
+        {
+          "date": "2018-08-28",
+          "adjusted_ath": 174.95779418945312
+        },
+        {
+          "date": "2018-08-29",
+          "adjusted_ath": 176.9764404296875
+        },
+        {
+          "date": "2019-04-12",
+          "adjusted_ath": 177.25772094726562
+        },
+        {
+          "date": "2019-04-15",
+          "adjusted_ath": 177.28636169433594
+        },
+        {
+          "date": "2019-04-16",
+          "adjusted_ath": 177.8968048095703
+        },
+        {
+          "date": "2019-04-17",
+          "adjusted_ath": 178.51681518554688
+        },
+        {
+          "date": "2019-04-18",
+          "adjusted_ath": 178.74578857421875
+        },
+        {
+          "date": "2019-04-22",
+          "adjusted_ath": 179.25131225585938
+        },
+        {
+          "date": "2019-04-23",
+          "adjusted_ath": 181.5310516357422
+        },
+        {
+          "date": "2019-04-25",
+          "adjusted_ath": 181.69322204589844
+        },
+        {
+          "date": "2019-04-26",
+          "adjusted_ath": 181.85537719726562
+        },
+        {
+          "date": "2019-04-29",
+          "adjusted_ath": 182.2082977294922
+        },
+        {
+          "date": "2019-05-03",
+          "adjusted_ath": 182.2941436767578
+        },
+        {
+          "date": "2019-07-03",
+          "adjusted_ath": 183.01268005371094
+        },
+        {
+          "date": "2019-07-10",
+          "adjusted_ath": 184.0833282470703
+        },
+        {
+          "date": "2019-07-12",
+          "adjusted_ath": 185.01068115234375
+        },
+        {
+          "date": "2019-07-15",
+          "adjusted_ath": 185.60342407226562
+        },
+        {
+          "date": "2019-07-24",
+          "adjusted_ath": 186.55931091308594
+        },
+        {
+          "date": "2019-07-26",
+          "adjusted_ath": 186.6931915283203
+        },
+        {
+          "date": "2019-10-25",
+          "adjusted_ath": 187.40492248535156
+        },
+        {
+          "date": "2019-10-28",
+          "adjusted_ath": 189.25372314453125
+        },
+        {
+          "date": "2019-11-01",
+          "adjusted_ath": 190.49900817871094
+        },
+        {
+          "date": "2019-11-04",
+          "adjusted_ath": 191.67724609375
+        },
+        {
+          "date": "2019-11-05",
+          "adjusted_ath": 191.78257751464844
+        },
+        {
+          "date": "2019-11-07",
+          "adjusted_ath": 191.99330139160156
+        },
+        {
+          "date": "2019-11-08",
+          "adjusted_ath": 192.7596435546875
+        },
+        {
+          "date": "2019-11-12",
+          "adjusted_ath": 193.05657958984375
+        },
+        {
+          "date": "2019-11-13",
+          "adjusted_ath": 193.10446166992188
+        },
+        {
+          "date": "2019-11-15",
+          "adjusted_ath": 194.36891174316406
+        },
+        {
+          "date": "2019-11-18",
+          "adjusted_ath": 194.52220153808594
+        },
+        {
+          "date": "2019-11-19",
+          "adjusted_ath": 194.80955505371094
+        },
+        {
+          "date": "2019-11-25",
+          "adjusted_ath": 195.62380981445312
+        },
+        {
+          "date": "2019-11-26",
+          "adjusted_ath": 195.99740600585938
+        },
+        {
+          "date": "2019-11-27",
+          "adjusted_ath": 197.3671875
+        },
+        {
+          "date": "2019-12-12",
+          "adjusted_ath": 197.81739807128906
+        },
+        {
+          "date": "2019-12-13",
+          "adjusted_ath": 198.46878051757812
+        },
+        {
+          "date": "2019-12-16",
+          "adjusted_ath": 200.46124267578125
+        },
+        {
+          "date": "2019-12-17",
+          "adjusted_ath": 200.57620239257812
+        },
+        {
+          "date": "2019-12-18",
+          "adjusted_ath": 200.72943115234375
+        },
+        {
+          "date": "2019-12-19",
+          "adjusted_ath": 201.9843292236328
+        },
+        {
+          "date": "2019-12-20",
+          "adjusted_ath": 202.7985076904297
+        },
+        {
+          "date": "2019-12-23",
+          "adjusted_ath": 203.3341522216797
+        },
+        {
+          "date": "2019-12-24",
+          "adjusted_ath": 203.43978881835938
+        },
+        {
+          "date": "2019-12-26",
+          "adjusted_ath": 205.23497009277344
+        },
+        {
+          "date": "2020-01-02",
+          "adjusted_ath": 207.5101318359375
+        },
+        {
+          "date": "2020-01-08",
+          "adjusted_ath": 208.46047973632812
+        },
+        {
+          "date": "2020-01-09",
+          "adjusted_ath": 210.22689819335938
+        },
+        {
+          "date": "2020-01-13",
+          "adjusted_ath": 212.10841369628906
+        },
+        {
+          "date": "2020-01-16",
+          "adjusted_ath": 213.38525390625
+        },
+        {
+          "date": "2020-01-17",
+          "adjusted_ath": 214.44125366210938
+        },
+        {
+          "date": "2020-01-22",
+          "adjusted_ath": 214.91163635253906
+        },
+        {
+          "date": "2020-01-23",
+          "adjusted_ath": 215.60276794433594
+        },
+        {
+          "date": "2020-02-04",
+          "adjusted_ath": 218.3675537109375
+        },
+        {
+          "date": "2020-02-05",
+          "adjusted_ath": 219.08750915527344
+        },
+        {
+          "date": "2020-02-06",
+          "adjusted_ath": 220.97872924804688
+        },
+        {
+          "date": "2020-02-10",
+          "adjusted_ath": 222.68743896484375
+        },
+        {
+          "date": "2020-02-11",
+          "adjusted_ath": 222.72584533691406
+        },
+        {
+          "date": "2020-02-12",
+          "adjusted_ath": 224.8954315185547
+        },
+        {
+          "date": "2020-02-14",
+          "adjusted_ath": 225.25059509277344
+        },
+        {
+          "date": "2020-02-18",
+          "adjusted_ath": 225.33702087402344
+        },
+        {
+          "date": "2020-02-19",
+          "adjusted_ath": 227.49696350097656
+        },
+        {
+          "date": "2020-06-03",
+          "adjusted_ath": 227.7028350830078
+        },
+        {
+          "date": "2020-06-05",
+          "adjusted_ath": 230.5889129638672
+        },
+        {
+          "date": "2020-06-08",
+          "adjusted_ath": 232.3782958984375
+        },
+        {
+          "date": "2020-06-09",
+          "adjusted_ath": 234.0618438720703
+        },
+        {
+          "date": "2020-06-10",
+          "adjusted_ath": 236.87094116210938
+        },
+        {
+          "date": "2020-06-22",
+          "adjusted_ath": 237.78396606445312
+        },
+        {
+          "date": "2020-06-23",
+          "adjusted_ath": 239.80775451660156
+        },
+        {
+          "date": "2020-07-01",
+          "adjusted_ath": 241.39788818359375
+        },
+        {
+          "date": "2020-07-02",
+          "adjusted_ath": 243.0361785888672
+        },
+        {
+          "date": "2020-07-06",
+          "adjusted_ath": 249.01112365722656
+        },
+        {
+          "date": "2020-07-08",
+          "adjusted_ath": 250.5530242919922
+        },
+        {
+          "date": "2020-07-09",
+          "adjusted_ath": 252.66358947753906
+        },
+        {
+          "date": "2020-07-10",
+          "adjusted_ath": 254.3885955810547
+        },
+        {
+          "date": "2020-07-20",
+          "adjusted_ath": 257.0965881347656
+        },
+        {
+          "date": "2020-08-03",
+          "adjusted_ath": 259.60223388671875
+        },
+        {
+          "date": "2020-08-04",
+          "adjusted_ath": 260.56591796875
+        },
+        {
+          "date": "2020-08-05",
+          "adjusted_ath": 261.2115478515625
+        },
+        {
+          "date": "2020-08-06",
+          "adjusted_ath": 264.6712646484375
+        },
+        {
+          "date": "2020-08-17",
+          "adjusted_ath": 265.32666015625
+        },
+        {
+          "date": "2020-08-18",
+          "adjusted_ath": 267.8804931640625
+        },
+        {
+          "date": "2020-08-20",
+          "adjusted_ath": 269.769287109375
+        },
+        {
+          "date": "2020-08-21",
+          "adjusted_ath": 271.6388854980469
+        },
+        {
+          "date": "2020-08-24",
+          "adjusted_ath": 273.3349914550781
+        },
+        {
+          "date": "2020-08-25",
+          "adjusted_ath": 275.48406982421875
+        },
+        {
+          "date": "2020-08-26",
+          "adjusted_ath": 281.36273193359375
+        },
+        {
+          "date": "2020-08-28",
+          "adjusted_ath": 281.91192626953125
+        },
+        {
+          "date": "2020-08-31",
+          "adjusted_ath": 284.1766357421875
+        },
+        {
+          "date": "2020-09-01",
+          "adjusted_ath": 289.03369140625
+        },
+        {
+          "date": "2020-09-02",
+          "adjusted_ath": 291.7705993652344
+        },
+        {
+          "date": "2020-12-01",
+          "adjusted_ath": 292.4452209472656
+        },
+        {
+          "date": "2020-12-02",
+          "adjusted_ath": 292.8210754394531
+        },
+        {
+          "date": "2020-12-03",
+          "adjusted_ath": 293.2353820800781
+        },
+        {
+          "date": "2020-12-04",
+          "adjusted_ath": 294.4303894042969
+        },
+        {
+          "date": "2020-12-07",
+          "adjusted_ath": 296.0976867675781
+        },
+        {
+          "date": "2020-12-08",
+          "adjusted_ath": 297.09991455078125
+        },
+        {
+          "date": "2020-12-16",
+          "adjusted_ath": 297.76483154296875
+        },
+        {
+          "date": "2020-12-17",
+          "adjusted_ath": 299.7115478515625
+        },
+        {
+          "date": "2020-12-28",
+          "adjusted_ath": 301.876708984375
+        },
+        {
+          "date": "2020-12-29",
+          "adjusted_ath": 302.1470642089844
+        },
+        {
+          "date": "2020-12-30",
+          "adjusted_ath": 302.1567077636719
+        },
+        {
+          "date": "2020-12-31",
+          "adjusted_ath": 302.9001159667969
+        },
+        {
+          "date": "2021-01-07",
+          "adjusted_ath": 304.0972900390625
+        },
+        {
+          "date": "2021-01-08",
+          "adjusted_ath": 308.00732421875
+        },
+        {
+          "date": "2021-01-20",
+          "adjusted_ath": 312.5835876464844
+        },
+        {
+          "date": "2021-01-21",
+          "adjusted_ath": 315.08404541015625
+        },
+        {
+          "date": "2021-01-25",
+          "adjusted_ath": 316.7737121582031
+        },
+        {
+          "date": "2021-01-26",
+          "adjusted_ath": 317.23712158203125
+        },
+        {
+          "date": "2021-02-04",
+          "adjusted_ath": 318.8300476074219
+        },
+        {
+          "date": "2021-02-05",
+          "adjusted_ath": 319.91143798828125
+        },
+        {
+          "date": "2021-02-08",
+          "adjusted_ath": 322.05462646484375
+        },
+        {
+          "date": "2021-02-11",
+          "adjusted_ath": 323.02001953125
+        },
+        {
+          "date": "2021-02-12",
+          "adjusted_ath": 324.82550048828125
+        },
+        {
+          "date": "2021-04-09",
+          "adjusted_ath": 325.87371826171875
+        },
+        {
+          "date": "2021-04-13",
+          "adjusted_ath": 329.24737548828125
+        },
+        {
+          "date": "2021-04-15",
+          "adjusted_ath": 330.2236328125
+        },
+        {
+          "date": "2021-04-16",
+          "adjusted_ath": 330.6103820800781
+        },
+        {
+          "date": "2021-06-14",
+          "adjusted_ath": 333.0270080566406
+        },
+        {
+          "date": "2021-06-17",
+          "adjusted_ath": 333.82940673828125
+        },
+        {
+          "date": "2021-06-22",
+          "adjusted_ath": 336.3748474121094
+        },
+        {
+          "date": "2021-06-23",
+          "adjusted_ath": 336.539306640625
+        },
+        {
+          "date": "2021-06-24",
+          "adjusted_ath": 338.6200866699219
+        },
+        {
+          "date": "2021-06-28",
+          "adjusted_ath": 342.3170166015625
+        },
+        {
+          "date": "2021-06-29",
+          "adjusted_ath": 343.5558166503906
+        },
+        {
+          "date": "2021-07-02",
+          "adjusted_ath": 347.0883483886719
+        },
+        {
+          "date": "2021-07-06",
+          "adjusted_ath": 348.5884094238281
+        },
+        {
+          "date": "2021-07-07",
+          "adjusted_ath": 349.3238525390625
+        },
+        {
+          "date": "2021-07-09",
+          "adjusted_ath": 349.3819274902344
+        },
+        {
+          "date": "2021-07-12",
+          "adjusted_ath": 350.7465515136719
+        },
+        {
+          "date": "2021-07-14",
+          "adjusted_ath": 351.37554931640625
+        },
+        {
+          "date": "2021-07-22",
+          "adjusted_ath": 352.22723388671875
+        },
+        {
+          "date": "2021-07-23",
+          "adjusted_ath": 356.3403015136719
+        },
+        {
+          "date": "2021-07-26",
+          "adjusted_ath": 356.6210021972656
+        },
+        {
+          "date": "2021-08-05",
+          "adjusted_ath": 357.76300048828125
+        },
+        {
+          "date": "2021-08-23",
+          "adjusted_ath": 361.20831298828125
+        },
+        {
+          "date": "2021-08-24",
+          "adjusted_ath": 362.3116455078125
+        },
+        {
+          "date": "2021-08-25",
+          "adjusted_ath": 362.7276916503906
+        },
+        {
+          "date": "2021-08-27",
+          "adjusted_ath": 363.9278869628906
+        },
+        {
+          "date": "2021-08-30",
+          "adjusted_ath": 368.01190185546875
+        },
+        {
+          "date": "2021-09-01",
+          "adjusted_ath": 368.3215637207031
+        },
+        {
+          "date": "2021-09-03",
+          "adjusted_ath": 369.27972412109375
+        },
+        {
+          "date": "2021-09-07",
+          "adjusted_ath": 369.80230712890625
+        },
+        {
+          "date": "2021-10-28",
+          "adjusted_ath": 372.25665283203125
+        },
+        {
+          "date": "2021-10-29",
+          "adjusted_ath": 374.0877380371094
+        },
+        {
+          "date": "2021-11-01",
+          "adjusted_ath": 375.3666076660156
+        },
+        {
+          "date": "2021-11-02",
+          "adjusted_ath": 376.93621826171875
+        },
+        {
+          "date": "2021-11-03",
+          "adjusted_ath": 380.93756103515625
+        },
+        {
+          "date": "2021-11-04",
+          "adjusted_ath": 385.8206481933594
+        },
+        {
+          "date": "2021-11-05",
+          "adjusted_ath": 386.18878173828125
+        },
+        {
+          "date": "2021-11-18",
+          "adjusted_ath": 389.24078369140625
+        },
+        {
+          "date": "2021-11-19",
+          "adjusted_ath": 391.4110107421875
+        },
+        {
+          "date": "2021-12-27",
+          "adjusted_ath": 391.4161682128906
+        },
+        {
+          "date": "2023-12-13",
+          "adjusted_ath": 396.2806091308594
+        },
+        {
+          "date": "2023-12-15",
+          "adjusted_ath": 397.85101318359375
+        },
+        {
+          "date": "2023-12-18",
+          "adjusted_ath": 400.3569030761719
+        },
+        {
+          "date": "2023-12-19",
+          "adjusted_ath": 402.402587890625
+        },
+        {
+          "date": "2023-12-26",
+          "adjusted_ath": 404.0942077636719
+        },
+        {
+          "date": "2023-12-27",
+          "adjusted_ath": 404.9167785644531
+        },
+        {
+          "date": "2024-01-18",
+          "adjusted_ath": 406.3829650878906
+        },
+        {
+          "date": "2024-01-19",
+          "adjusted_ath": 414.4419250488281
+        },
+        {
+          "date": "2024-01-22",
+          "adjusted_ath": 414.983154296875
+        },
+        {
+          "date": "2024-01-23",
+          "adjusted_ath": 416.70513916015625
+        },
+        {
+          "date": "2024-01-24",
+          "adjusted_ath": 419.017578125
+        },
+        {
+          "date": "2024-01-25",
+          "adjusted_ath": 419.5291748046875
+        },
+        {
+          "date": "2024-01-29",
+          "adjusted_ath": 421.3003845214844
+        },
+        {
+          "date": "2024-02-02",
+          "adjusted_ath": 422.14666748046875
+        },
+        {
+          "date": "2024-02-07",
+          "adjusted_ath": 425.0789794921875
+        },
+        {
+          "date": "2024-02-08",
+          "adjusted_ath": 425.8661804199219
+        },
+        {
+          "date": "2024-02-09",
+          "adjusted_ath": 430.0579833984375
+        },
+        {
+          "date": "2024-02-22",
+          "adjusted_ath": 431.061767578125
+        },
+        {
+          "date": "2024-02-29",
+          "adjusted_ath": 431.9768371582031
+        },
+        {
+          "date": "2024-03-01",
+          "adjusted_ath": 438.4810791015625
+        },
+        {
+          "date": "2024-03-21",
+          "adjusted_ath": 439.3169860839844
+        },
+        {
+          "date": "2024-03-22",
+          "adjusted_ath": 439.819580078125
+        },
+        {
+          "date": "2024-05-15",
+          "adjusted_ath": 446.2437438964844
+        },
+        {
+          "date": "2024-05-20",
+          "adjusted_ath": 448.22418212890625
+        },
+        {
+          "date": "2024-05-21",
+          "adjusted_ath": 449.1011047363281
+        },
+        {
+          "date": "2024-05-24",
+          "adjusted_ath": 451.21954345703125
+        },
+        {
+          "date": "2024-05-28",
+          "adjusted_ath": 452.9241027832031
+        },
+        {
+          "date": "2024-06-05",
+          "adjusted_ath": 456.7174987792969
+        },
+        {
+          "date": "2024-06-10",
+          "adjusted_ath": 457.9984130859375
+        },
+        {
+          "date": "2024-06-11",
+          "adjusted_ath": 461.1414794921875
+        },
+        {
+          "date": "2024-06-12",
+          "adjusted_ath": 467.1814270019531
+        },
+        {
+          "date": "2024-06-13",
+          "adjusted_ath": 469.7137145996094
+        },
+        {
+          "date": "2024-06-14",
+          "adjusted_ath": 472.1473388671875
+        },
+        {
+          "date": "2024-06-17",
+          "adjusted_ath": 477.93115234375
+        },
+        {
+          "date": "2024-06-18",
+          "adjusted_ath": 478.07891845703125
+        },
+        {
+          "date": "2024-07-02",
+          "adjusted_ath": 480.5855407714844
+        },
+        {
+          "date": "2024-07-03",
+          "adjusted_ath": 484.5922546386719
+        },
+        {
+          "date": "2024-07-05",
+          "adjusted_ath": 489.64501953125
+        },
+        {
+          "date": "2024-07-08",
+          "adjusted_ath": 490.8094787597656
+        },
+        {
+          "date": "2024-07-09",
+          "adjusted_ath": 491.2338562011719
+        },
+        {
+          "date": "2024-07-10",
+          "adjusted_ath": 496.355712890625
+        },
+        {
+          "date": "2024-11-06",
+          "adjusted_ath": 499.6424255371094
+        },
+        {
+          "date": "2024-11-07",
+          "adjusted_ath": 507.5089416503906
+        },
+        {
+          "date": "2024-11-08",
+          "adjusted_ath": 508.1019287109375
+        },
+        {
+          "date": "2024-12-02",
+          "adjusted_ath": 509.2383728027344
+        },
+        {
+          "date": "2024-12-03",
+          "adjusted_ath": 510.7998046875
+        },
+        {
+          "date": "2024-12-04",
+          "adjusted_ath": 517.11474609375
+        },
+        {
+          "date": "2024-12-06",
+          "adjusted_ath": 520.2970581054688
+        },
+        {
+          "date": "2024-12-11",
+          "adjusted_ath": 523.696533203125
+        },
+        {
+          "date": "2024-12-13",
+          "adjusted_ath": 524.2994995117188
+        },
+        {
+          "date": "2024-12-16",
+          "adjusted_ath": 531.8496704101562
+        },
+        {
+          "date": "2025-02-14",
+          "adjusted_ath": 532.6875610351562
+        },
+        {
+          "date": "2025-02-18",
+          "adjusted_ath": 533.8950805664062
+        },
+        {
+          "date": "2025-02-19",
+          "adjusted_ath": 534.0435791015625
+        },
+        {
+          "date": "2025-06-24",
+          "adjusted_ath": 535.69873046875
+        },
+        {
+          "date": "2025-06-25",
+          "adjusted_ath": 537.0682373046875
+        },
+        {
+          "date": "2025-06-26",
+          "adjusted_ath": 542.0900268554688
+        },
+        {
+          "date": "2025-06-27",
+          "adjusted_ath": 543.9458618164062
+        },
+        {
+          "date": "2025-06-30",
+          "adjusted_ath": 547.468994140625
+        },
+        {
+          "date": "2025-07-03",
+          "adjusted_ath": 552.0143432617188
+        },
+        {
+          "date": "2025-07-09",
+          "adjusted_ath": 552.0442504882812
+        },
+        {
+          "date": "2025-07-15",
+          "adjusted_ath": 552.5105590820312
+        },
+        {
+          "date": "2025-07-16",
+          "adjusted_ath": 553.0762329101562
+        },
+        {
+          "date": "2025-07-17",
+          "adjusted_ath": 557.5521850585938
+        },
+        {
+          "date": "2025-07-21",
+          "adjusted_ath": 559.904296875
+        },
+        {
+          "date": "2025-07-24",
+          "adjusted_ath": 560.7379150390625
+        },
+        {
+          "date": "2025-07-25",
+          "adjusted_ath": 562.087646484375
+        },
+        {
+          "date": "2025-07-28",
+          "adjusted_ath": 563.84423828125
+        },
+        {
+          "date": "2025-08-07",
+          "adjusted_ath": 564.9359741210938
+        },
+        {
+          "date": "2025-08-08",
+          "adjusted_ath": 570.205810546875
+        },
+        {
+          "date": "2025-08-12",
+          "adjusted_ath": 575.6641845703125
+        },
+        {
+          "date": "2025-08-13",
+          "adjusted_ath": 575.9520874023438
+        },
+        {
+          "date": "2025-09-09",
+          "adjusted_ath": 576.1207275390625
+        },
+        {
+          "date": "2025-09-10",
+          "adjusted_ath": 576.309326171875
+        },
+        {
+          "date": "2025-09-11",
+          "adjusted_ath": 579.663818359375
+        },
+        {
+          "date": "2025-09-12",
+          "adjusted_ath": 582.2242431640625
+        },
+        {
+          "date": "2025-09-15",
+          "adjusted_ath": 587.2062377929688
+        },
+        {
+          "date": "2025-09-18",
+          "adjusted_ath": 590.8187255859375
+        },
+        {
+          "date": "2025-09-19",
+          "adjusted_ath": 594.8181762695312
+        },
+        {
+          "date": "2025-09-22",
+          "adjusted_ath": 598.3395385742188
+        },
+        {
+          "date": "2025-10-01",
+          "adjusted_ath": 599.3828735351562
+        },
+        {
+          "date": "2025-10-02",
+          "adjusted_ath": 601.8469848632812
+        },
+        {
+          "date": "2025-10-06",
+          "adjusted_ath": 603.8142700195312
+        },
+        {
+          "date": "2025-10-08",
+          "adjusted_ath": 607.5203247070312
+        },
+        {
+          "date": "2025-10-20",
+          "adjusted_ath": 607.61962890625
+        },
+        {
+          "date": "2025-10-24",
+          "adjusted_ath": 613.14404296875
+        },
+        {
+          "date": "2025-10-27",
+          "adjusted_ath": 624.0636596679688
+        },
+        {
+          "date": "2025-10-28",
+          "adjusted_ath": 628.8626708984375
+        },
+        {
+          "date": "2025-10-29",
+          "adjusted_ath": 631.6943969726562
+        },
+        {
+          "date": "2026-04-15",
+          "adjusted_ath": 634.9295043945312
+        },
+        {
+          "date": "2026-04-16",
+          "adjusted_ath": 637.987548828125
+        },
+        {
+          "date": "2026-04-17",
+          "adjusted_ath": 646.3350219726562
+        },
+        {
+          "date": "2026-04-22",
+          "adjusted_ath": 652.57080078125
+        },
+        {
+          "date": "2026-04-24",
+          "adjusted_ath": 661.3068237304688
+        },
+        {
+          "date": "2026-04-27",
+          "adjusted_ath": 661.6554565429688
+        },
+        {
+          "date": "2026-04-30",
+          "adjusted_ath": 665.15185546875
+        },
+        {
+          "date": "2026-05-01",
+          "adjusted_ath": 671.537109375
+        },
+        {
+          "date": "2026-05-05",
+          "adjusted_ath": 678.9680786132812
+        },
+        {
+          "date": "2026-05-06",
+          "adjusted_ath": 693.0732421875
+        },
+        {
+          "date": "2026-05-08",
+          "adjusted_ath": 708.4733276367188
+        },
+        {
+          "date": "2026-05-11",
+          "adjusted_ath": 710.5253295898438
+        },
+        {
+          "date": "2026-05-13",
+          "adjusted_ath": 711.9398803710938
+        },
+        {
+          "date": "2026-05-14",
+          "adjusted_ath": 717.0001220703125
+        },
+        {
+          "date": "2026-05-26",
+          "adjusted_ath": 727.449462890625
+        },
+        {
+          "date": "2026-05-28",
+          "adjusted_ath": 732.7489013671875
+        },
+        {
+          "date": "2026-05-29",
+          "adjusted_ath": 735.4483032226562
+        },
+        {
+          "date": "2026-06-01",
+          "adjusted_ath": 739.8611450195312
+        },
+        {
+          "date": "2026-06-02",
+          "adjusted_ath": 743.2678833007812
+        },
+        {
+          "date": "2026-09-22",
+          "adjusted_ath": 746.1578369140625
+        },
+        {
+          "date": "2026-10-02",
+          "adjusted_ath": 748.274169921875
+        },
+        {
+          "date": "2026-10-05",
+          "adjusted_ath": 754.8826293945312
+        },
+        {
+          "date": "2026-10-06",
+          "adjusted_ath": 758.3365478515625
+        }
+      ],
+      "history_sessions": 252,
+      "history": [
+        {
+          "date": "2025-12-24",
+          "close": 623.9299926757812,
+          "adjusted_close": 620.72900390625
+        },
+        {
+          "date": "2025-12-26",
+          "close": 623.8900146484375,
+          "adjusted_close": 620.6892700195312
+        },
+        {
+          "date": "2025-12-29",
+          "close": 620.8699951171875,
+          "adjusted_close": 617.6846923828125
+        },
+        {
+          "date": "2025-12-30",
+          "close": 619.4299926757812,
+          "adjusted_close": 616.2521362304688
+        },
+        {
+          "date": "2025-12-31",
+          "close": 614.3099975585938,
+          "adjusted_close": 611.1583251953125
+        },
+        {
+          "date": "2026-01-02",
+          "close": 613.1199951171875,
+          "adjusted_close": 609.9744262695312
+        },
+        {
+          "date": "2026-01-05",
+          "close": 617.989990234375,
+          "adjusted_close": 614.8194580078125
+        },
+        {
+          "date": "2026-01-06",
+          "close": 623.4199829101562,
+          "adjusted_close": 620.2216186523438
+        },
+        {
+          "date": "2026-01-07",
+          "close": 624.02001953125,
+          "adjusted_close": 620.8185424804688
+        },
+        {
+          "date": "2026-01-08",
+          "close": 620.469970703125,
+          "adjusted_close": 617.2866821289062
+        },
+        {
+          "date": "2026-01-09",
+          "close": 626.6500244140625,
+          "adjusted_close": 623.43505859375
+        },
+        {
+          "date": "2026-01-12",
+          "close": 627.1699829101562,
+          "adjusted_close": 623.9523315429688
+        },
+        {
+          "date": "2026-01-13",
+          "close": 626.239990234375,
+          "adjusted_close": 623.0272216796875
+        },
+        {
+          "date": "2026-01-14",
+          "close": 619.5499877929688,
+          "adjusted_close": 616.3714599609375
+        },
+        {
+          "date": "2026-01-15",
+          "close": 621.780029296875,
+          "adjusted_close": 618.590087890625
+        },
+        {
+          "date": "2026-01-16",
+          "close": 621.260009765625,
+          "adjusted_close": 618.07275390625
+        },
+        {
+          "date": "2026-01-20",
+          "close": 608.0599975585938,
+          "adjusted_close": 604.9404296875
+        },
+        {
+          "date": "2026-01-21",
+          "close": 616.280029296875,
+          "adjusted_close": 613.1183471679688
+        },
+        {
+          "date": "2026-01-22",
+          "close": 620.760009765625,
+          "adjusted_close": 617.5752563476562
+        },
+        {
+          "date": "2026-01-23",
+          "close": 622.719970703125,
+          "adjusted_close": 619.5252075195312
+        },
+        {
+          "date": "2026-01-26",
+          "close": 625.4600219726562,
+          "adjusted_close": 622.251220703125
+        },
+        {
+          "date": "2026-01-27",
+          "close": 631.1300048828125,
+          "adjusted_close": 627.89208984375
+        },
+        {
+          "date": "2026-01-28",
+          "close": 633.219970703125,
+          "adjusted_close": 629.9713134765625
+        },
+        {
+          "date": "2026-01-29",
+          "close": 629.4299926757812,
+          "adjusted_close": 626.2007446289062
+        },
+        {
+          "date": "2026-01-30",
+          "close": 621.8699951171875,
+          "adjusted_close": 618.6795043945312
+        },
+        {
+          "date": "2026-02-02",
+          "close": 626.1400146484375,
+          "adjusted_close": 622.9276733398438
+        },
+        {
+          "date": "2026-02-03",
+          "close": 616.52001953125,
+          "adjusted_close": 613.3569946289062
+        },
+        {
+          "date": "2026-02-04",
+          "close": 605.75,
+          "adjusted_close": 602.6422729492188
+        },
+        {
+          "date": "2026-02-05",
+          "close": 597.030029296875,
+          "adjusted_close": 593.967041015625
+        },
+        {
+          "date": "2026-02-06",
+          "close": 609.6500244140625,
+          "adjusted_close": 606.5223388671875
+        },
+        {
+          "date": "2026-02-09",
+          "close": 614.3200073242188,
+          "adjusted_close": 611.1683349609375
+        },
+        {
+          "date": "2026-02-10",
+          "close": 611.469970703125,
+          "adjusted_close": 608.3329467773438
+        },
+        {
+          "date": "2026-02-11",
+          "close": 613.1099853515625,
+          "adjusted_close": 609.9644775390625
+        },
+        {
+          "date": "2026-02-12",
+          "close": 600.6400146484375,
+          "adjusted_close": 597.5585327148438
+        },
+        {
+          "date": "2026-02-13",
+          "close": 601.9199829101562,
+          "adjusted_close": 598.8319091796875
+        },
+        {
+          "date": "2026-02-17",
+          "close": 601.2999877929688,
+          "adjusted_close": 598.215087890625
+        },
+        {
+          "date": "2026-02-18",
+          "close": 605.7899780273438,
+          "adjusted_close": 602.6820678710938
+        },
+        {
+          "date": "2026-02-19",
+          "close": 603.469970703125,
+          "adjusted_close": 600.3739624023438
+        },
+        {
+          "date": "2026-02-20",
+          "close": 608.8099975585938,
+          "adjusted_close": 605.6865844726562
+        },
+        {
+          "date": "2026-02-23",
+          "close": 601.4099731445312,
+          "adjusted_close": 598.3245239257812
+        },
+        {
+          "date": "2026-02-24",
+          "close": 607.8699951171875,
+          "adjusted_close": 604.7514038085938
+        },
+        {
+          "date": "2026-02-25",
+          "close": 616.6799926757812,
+          "adjusted_close": 613.5161743164062
+        },
+        {
+          "date": "2026-02-26",
+          "close": 609.239990234375,
+          "adjusted_close": 606.1144409179688
+        },
+        {
+          "date": "2026-02-27",
+          "close": 607.2899780273438,
+          "adjusted_close": 604.1743774414062
+        },
+        {
+          "date": "2026-03-02",
+          "close": 608.0900268554688,
+          "adjusted_close": 604.9702758789062
+        },
+        {
+          "date": "2026-03-03",
+          "close": 601.5800170898438,
+          "adjusted_close": 598.49365234375
+        },
+        {
+          "date": "2026-03-04",
+          "close": 610.75,
+          "adjusted_close": 607.6166381835938
+        },
+        {
+          "date": "2026-03-05",
+          "close": 608.9099731445312,
+          "adjusted_close": 605.7860107421875
+        },
+        {
+          "date": "2026-03-06",
+          "close": 599.75,
+          "adjusted_close": 596.6730346679688
+        },
+        {
+          "date": "2026-03-09",
+          "close": 607.760009765625,
+          "adjusted_close": 604.6420288085938
+        },
+        {
+          "date": "2026-03-10",
+          "close": 607.77001953125,
+          "adjusted_close": 604.6519165039062
+        },
+        {
+          "date": "2026-03-11",
+          "close": 607.6900024414062,
+          "adjusted_close": 604.5723266601562
+        },
+        {
+          "date": "2026-03-12",
+          "close": 597.260009765625,
+          "adjusted_close": 594.19580078125
+        },
+        {
+          "date": "2026-03-13",
+          "close": 593.719970703125,
+          "adjusted_close": 590.6739501953125
+        },
+        {
+          "date": "2026-03-16",
+          "close": 600.3800048828125,
+          "adjusted_close": 597.2998657226562
+        },
+        {
+          "date": "2026-03-17",
+          "close": 603.3099975585938,
+          "adjusted_close": 600.21484375
+        },
+        {
+          "date": "2026-03-18",
+          "close": 594.9000244140625,
+          "adjusted_close": 591.8479614257812
+        },
+        {
+          "date": "2026-03-19",
+          "close": 593.02001953125,
+          "adjusted_close": 589.9775390625
+        },
+        {
+          "date": "2026-03-20",
+          "close": 582.0599975585938,
+          "adjusted_close": 579.0737915039062
+        },
+        {
+          "date": "2026-03-23",
+          "close": 588.0,
+          "adjusted_close": 585.7210083007812
+        },
+        {
+          "date": "2026-03-24",
+          "close": 583.97998046875,
+          "adjusted_close": 581.7164916992188
+        },
+        {
+          "date": "2026-03-25",
+          "close": 587.8200073242188,
+          "adjusted_close": 585.5416870117188
+        },
+        {
+          "date": "2026-03-26",
+          "close": 573.7899780273438,
+          "adjusted_close": 571.5659790039062
+        },
+        {
+          "date": "2026-03-27",
+          "close": 562.5800170898438,
+          "adjusted_close": 560.3994750976562
+        },
+        {
+          "date": "2026-03-30",
+          "close": 558.280029296875,
+          "adjusted_close": 556.1162109375
+        },
+        {
+          "date": "2026-03-31",
+          "close": 577.1799926757812,
+          "adjusted_close": 574.94287109375
+        },
+        {
+          "date": "2026-04-01",
+          "close": 584.3099975585938,
+          "adjusted_close": 582.0452880859375
+        },
+        {
+          "date": "2026-04-02",
+          "close": 584.97998046875,
+          "adjusted_close": 582.712646484375
+        },
+        {
+          "date": "2026-04-06",
+          "close": 588.5,
+          "adjusted_close": 586.218994140625
+        },
+        {
+          "date": "2026-04-07",
+          "close": 588.5900268554688,
+          "adjusted_close": 586.3087158203125
+        },
+        {
+          "date": "2026-04-08",
+          "close": 606.0900268554688,
+          "adjusted_close": 603.7408447265625
+        },
+        {
+          "date": "2026-04-09",
+          "close": 610.1900024414062,
+          "adjusted_close": 607.824951171875
+        },
+        {
+          "date": "2026-04-10",
+          "close": 611.0700073242188,
+          "adjusted_close": 608.7015380859375
+        },
+        {
+          "date": "2026-04-13",
+          "close": 617.3900146484375,
+          "adjusted_close": 614.9971313476562
+        },
+        {
+          "date": "2026-04-14",
+          "close": 628.5999755859375,
+          "adjusted_close": 626.1635131835938
+        },
+        {
+          "date": "2026-04-15",
+          "close": 637.4000244140625,
+          "adjusted_close": 634.9295043945312
+        },
+        {
+          "date": "2026-04-16",
+          "close": 640.469970703125,
+          "adjusted_close": 637.987548828125
+        },
+        {
+          "date": "2026-04-17",
+          "close": 648.8499755859375,
+          "adjusted_close": 646.3350219726562
+        },
+        {
+          "date": "2026-04-20",
+          "close": 646.7899780273438,
+          "adjusted_close": 644.2830200195312
+        },
+        {
+          "date": "2026-04-21",
+          "close": 644.3300170898438,
+          "adjusted_close": 641.8326416015625
+        },
+        {
+          "date": "2026-04-22",
+          "close": 655.1099853515625,
+          "adjusted_close": 652.57080078125
+        },
+        {
+          "date": "2026-04-23",
+          "close": 651.4199829101562,
+          "adjusted_close": 648.8950805664062
+        },
+        {
+          "date": "2026-04-24",
+          "close": 663.8800048828125,
+          "adjusted_close": 661.3068237304688
+        },
+        {
+          "date": "2026-04-27",
+          "close": 664.22998046875,
+          "adjusted_close": 661.6554565429688
+        },
+        {
+          "date": "2026-04-28",
+          "close": 657.5499877929688,
+          "adjusted_close": 655.0014038085938
+        },
+        {
+          "date": "2026-04-29",
+          "close": 661.5700073242188,
+          "adjusted_close": 659.0057983398438
+        },
+        {
+          "date": "2026-04-30",
+          "close": 667.739990234375,
+          "adjusted_close": 665.15185546875
+        },
+        {
+          "date": "2026-05-01",
+          "close": 674.1500244140625,
+          "adjusted_close": 671.537109375
+        },
+        {
+          "date": "2026-05-04",
+          "close": 672.8800048828125,
+          "adjusted_close": 670.27197265625
+        },
+        {
+          "date": "2026-05-05",
+          "close": 681.6099853515625,
+          "adjusted_close": 678.9680786132812
+        },
+        {
+          "date": "2026-05-06",
+          "close": 695.77001953125,
+          "adjusted_close": 693.0732421875
+        },
+        {
+          "date": "2026-05-07",
+          "close": 694.9400024414062,
+          "adjusted_close": 692.2464599609375
+        },
+        {
+          "date": "2026-05-08",
+          "close": 711.22998046875,
+          "adjusted_close": 708.4733276367188
+        },
+        {
+          "date": "2026-05-11",
+          "close": 713.2899780273438,
+          "adjusted_close": 710.5253295898438
+        },
+        {
+          "date": "2026-05-12",
+          "close": 707.239990234375,
+          "adjusted_close": 704.4987182617188
+        },
+        {
+          "date": "2026-05-13",
+          "close": 714.7100219726562,
+          "adjusted_close": 711.9398803710938
+        },
+        {
+          "date": "2026-05-14",
+          "close": 719.7899780273438,
+          "adjusted_close": 717.0001220703125
+        },
+        {
+          "date": "2026-05-15",
+          "close": 708.9299926757812,
+          "adjusted_close": 706.1821899414062
+        },
+        {
+          "date": "2026-05-18",
+          "close": 705.8800048828125,
+          "adjusted_close": 703.14404296875
+        },
+        {
+          "date": "2026-05-19",
+          "close": 701.530029296875,
+          "adjusted_close": 698.8109741210938
+        },
+        {
+          "date": "2026-05-20",
+          "close": 713.1500244140625,
+          "adjusted_close": 710.3858642578125
+        },
+        {
+          "date": "2026-05-21",
+          "close": 714.510009765625,
+          "adjusted_close": 711.7406005859375
+        },
+        {
+          "date": "2026-05-22",
+          "close": 717.5399780273438,
+          "adjusted_close": 714.7588500976562
+        },
+        {
+          "date": "2026-05-26",
+          "close": 730.280029296875,
+          "adjusted_close": 727.449462890625
+        },
+        {
+          "date": "2026-05-27",
+          "close": 729.4500122070312,
+          "adjusted_close": 726.6226806640625
+        },
+        {
+          "date": "2026-05-28",
+          "close": 735.5999755859375,
+          "adjusted_close": 732.7489013671875
+        },
+        {
+          "date": "2026-05-29",
+          "close": 738.3099975585938,
+          "adjusted_close": 735.4483032226562
+        },
+        {
+          "date": "2026-06-01",
+          "close": 742.739990234375,
+          "adjusted_close": 739.8611450195312
+        },
+        {
+          "date": "2026-06-02",
+          "close": 746.1599731445312,
+          "adjusted_close": 743.2678833007812
+        },
+        {
+          "date": "2026-06-03",
+          "close": 744.2100219726562,
+          "adjusted_close": 741.3255004882812
+        },
+        {
+          "date": "2026-06-04",
+          "close": 740.6099853515625,
+          "adjusted_close": 737.7394409179688
+        },
+        {
+          "date": "2026-06-05",
+          "close": 705.0599975585938,
+          "adjusted_close": 702.3272094726562
+        },
+        {
+          "date": "2026-06-08",
+          "close": 716.0700073242188,
+          "adjusted_close": 713.2946166992188
+        },
+        {
+          "date": "2026-06-09",
+          "close": 707.8300170898438,
+          "adjusted_close": 705.0865478515625
+        },
+        {
+          "date": "2026-06-10",
+          "close": 693.6900024414062,
+          "adjusted_close": 691.0012817382812
+        },
+        {
+          "date": "2026-06-11",
+          "close": 717.1199951171875,
+          "adjusted_close": 714.3405151367188
+        },
+        {
+          "date": "2026-06-12",
+          "close": 721.3400268554688,
+          "adjusted_close": 718.544189453125
+        },
+        {
+          "date": "2026-06-15",
+          "close": 744.0,
+          "adjusted_close": 741.1162719726562
+        },
+        {
+          "date": "2026-06-16",
+          "close": 729.8599853515625,
+          "adjusted_close": 727.0310668945312
+        },
+        {
+          "date": "2026-06-17",
+          "close": 722.510009765625,
+          "adjusted_close": 719.7096557617188
+        },
+        {
+          "date": "2026-06-18",
+          "close": 740.6199951171875,
+          "adjusted_close": 737.7494506835938
+        },
+        {
+          "date": "2026-06-22",
+          "close": 737.9500122070312,
+          "adjusted_close": 735.8975830078125
+        },
+        {
+          "date": "2026-06-23",
+          "close": 713.6500244140625,
+          "adjusted_close": 711.6652221679688
+        },
+        {
+          "date": "2026-06-24",
+          "close": 710.6199951171875,
+          "adjusted_close": 708.6436157226562
+        },
+        {
+          "date": "2026-06-25",
+          "close": 716.3800048828125,
+          "adjusted_close": 714.3875732421875
+        },
+        {
+          "date": "2026-06-26",
+          "close": 706.52001953125,
+          "adjusted_close": 704.5550537109375
+        },
+        {
+          "date": "2026-06-29",
+          "close": 724.0800170898438,
+          "adjusted_close": 722.066162109375
+        },
+        {
+          "date": "2026-06-30",
+          "close": 736.4000244140625,
+          "adjusted_close": 734.3519287109375
+        },
+        {
+          "date": "2026-07-01",
+          "close": 725.1699829101562,
+          "adjusted_close": 723.153076171875
+        },
+        {
+          "date": "2026-07-02",
+          "close": 712.5999755859375,
+          "adjusted_close": 710.6180419921875
+        },
+        {
+          "date": "2026-07-06",
+          "close": 722.8200073242188,
+          "adjusted_close": 720.8096923828125
+        },
+        {
+          "date": "2026-07-07",
+          "close": 709.4299926757812,
+          "adjusted_close": 707.4569091796875
+        },
+        {
+          "date": "2026-07-08",
+          "close": 711.4400024414062,
+          "adjusted_close": 709.4613647460938
+        },
+        {
+          "date": "2026-07-09",
+          "close": 723.280029296875,
+          "adjusted_close": 721.2684326171875
+        },
+        {
+          "date": "2026-07-10",
+          "close": 725.510009765625,
+          "adjusted_close": 723.4921875
+        },
+        {
+          "date": "2026-07-13",
+          "close": 711.739990234375,
+          "adjusted_close": 709.7604370117188
+        },
+        {
+          "date": "2026-07-14",
+          "close": 719.6900024414062,
+          "adjusted_close": 717.6883544921875
+        },
+        {
+          "date": "2026-07-15",
+          "close": 717.739990234375,
+          "adjusted_close": 715.7437744140625
+        },
+        {
+          "date": "2026-07-16",
+          "close": 705.9400024414062,
+          "adjusted_close": 703.9765625
+        },
+        {
+          "date": "2026-07-17",
+          "close": 695.3300170898438,
+          "adjusted_close": 693.3961181640625
+        },
+        {
+          "date": "2026-07-20",
+          "close": 696.0599975585938,
+          "adjusted_close": 694.1240844726562
+        },
+        {
+          "date": "2026-07-21",
+          "close": 708.969970703125,
+          "adjusted_close": 706.9981689453125
+        },
+        {
+          "date": "2026-07-22",
+          "close": 705.3499755859375,
+          "adjusted_close": 703.38818359375
+        },
+        {
+          "date": "2026-07-23",
+          "close": 691.9600219726562,
+          "adjusted_close": 690.0355224609375
+        },
+        {
+          "date": "2026-07-24",
+          "close": 684.22998046875,
+          "adjusted_close": 682.3269653320312
+        },
+        {
+          "date": "2026-07-27",
+          "close": 682.1199951171875,
+          "adjusted_close": 680.222900390625
+        },
+        {
+          "date": "2026-07-28",
+          "close": 675.489990234375,
+          "adjusted_close": 673.611328125
+        },
+        {
+          "date": "2026-07-29",
+          "close": 661.72998046875,
+          "adjusted_close": 659.8895263671875
+        },
+        {
+          "date": "2026-07-30",
+          "close": 683.5499877929688,
+          "adjusted_close": 681.6488647460938
+        },
+        {
+          "date": "2026-07-31",
+          "close": 687.989990234375,
+          "adjusted_close": 686.0765380859375
+        },
+        {
+          "date": "2026-08-03",
+          "close": 700.0700073242188,
+          "adjusted_close": 698.1229858398438
+        },
+        {
+          "date": "2026-08-04",
+          "close": 723.8499755859375,
+          "adjusted_close": 721.8367919921875
+        },
+        {
+          "date": "2026-08-05",
+          "close": 717.2999877929688,
+          "adjusted_close": 715.3049926757812
+        },
+        {
+          "date": "2026-08-06",
+          "close": 714.6500244140625,
+          "adjusted_close": 712.6624145507812
+        },
+        {
+          "date": "2026-08-07",
+          "close": 723.030029296875,
+          "adjusted_close": 721.0191040039062
+        },
+        {
+          "date": "2026-08-10",
+          "close": 720.8699951171875,
+          "adjusted_close": 718.8651123046875
+        },
+        {
+          "date": "2026-08-11",
+          "close": 718.4500122070312,
+          "adjusted_close": 716.4518432617188
+        },
+        {
+          "date": "2026-08-12",
+          "close": 723.7000122070312,
+          "adjusted_close": 721.687255859375
+        },
+        {
+          "date": "2026-08-13",
+          "close": 732.0700073242188,
+          "adjusted_close": 730.033935546875
+        },
+        {
+          "date": "2026-08-14",
+          "close": 731.0700073242188,
+          "adjusted_close": 729.0367431640625
+        },
+        {
+          "date": "2026-08-17",
+          "close": 729.8699951171875,
+          "adjusted_close": 727.8400268554688
+        },
+        {
+          "date": "2026-08-18",
+          "close": 717.510009765625,
+          "adjusted_close": 715.514404296875
+        },
+        {
+          "date": "2026-08-19",
+          "close": 716.0800170898438,
+          "adjusted_close": 714.08837890625
+        },
+        {
+          "date": "2026-08-20",
+          "close": 710.9299926757812,
+          "adjusted_close": 708.9526977539062
+        },
+        {
+          "date": "2026-08-21",
+          "close": 713.4400024414062,
+          "adjusted_close": 711.455810546875
+        },
+        {
+          "date": "2026-08-24",
+          "close": 706.3200073242188,
+          "adjusted_close": 704.3555908203125
+        },
+        {
+          "date": "2026-08-25",
+          "close": 710.719970703125,
+          "adjusted_close": 708.7432861328125
+        },
+        {
+          "date": "2026-08-26",
+          "close": 711.3699951171875,
+          "adjusted_close": 709.3915405273438
+        },
+        {
+          "date": "2026-08-27",
+          "close": 721.1099853515625,
+          "adjusted_close": 719.1044311523438
+        },
+        {
+          "date": "2026-08-28",
+          "close": 716.4299926757812,
+          "adjusted_close": 714.4374389648438
+        },
+        {
+          "date": "2026-08-31",
+          "close": 716.760009765625,
+          "adjusted_close": 714.7665405273438
+        },
+        {
+          "date": "2026-09-01",
+          "close": 707.6400146484375,
+          "adjusted_close": 705.671875
+        },
+        {
+          "date": "2026-09-02",
+          "close": 709.239990234375,
+          "adjusted_close": 707.2673950195312
+        },
+        {
+          "date": "2026-09-03",
+          "close": 717.6699829101562,
+          "adjusted_close": 715.6739501953125
+        },
+        {
+          "date": "2026-09-04",
+          "close": 718.9600219726562,
+          "adjusted_close": 716.9603881835938
+        },
+        {
+          "date": "2026-09-08",
+          "close": 718.3599853515625,
+          "adjusted_close": 716.362060546875
+        },
+        {
+          "date": "2026-09-09",
+          "close": 716.3099975585938,
+          "adjusted_close": 714.3178100585938
+        },
+        {
+          "date": "2026-09-10",
+          "close": 708.6900024414062,
+          "adjusted_close": 706.718994140625
+        },
+        {
+          "date": "2026-09-11",
+          "close": 714.8800048828125,
+          "adjusted_close": 712.8917236328125
+        },
+        {
+          "date": "2026-09-14",
+          "close": 709.1799926757812,
+          "adjusted_close": 707.2075805664062
+        },
+        {
+          "date": "2026-09-15",
+          "close": 704.5399780273438,
+          "adjusted_close": 702.5804443359375
+        },
+        {
+          "date": "2026-09-16",
+          "close": 704.719970703125,
+          "adjusted_close": 702.7599487304688
+        },
+        {
+          "date": "2026-09-17",
+          "close": 716.9199829101562,
+          "adjusted_close": 714.926025390625
+        },
+        {
+          "date": "2026-09-18",
+          "close": 721.4500122070312,
+          "adjusted_close": 719.4434814453125
+        },
+        {
+          "date": "2026-09-21",
+          "close": 741.469970703125,
+          "adjusted_close": 740.17822265625
+        },
+        {
+          "date": "2026-09-22",
+          "close": 747.4600219726562,
+          "adjusted_close": 746.1578369140625
+        },
+        {
+          "date": "2026-09-23",
+          "close": 741.2100219726562,
+          "adjusted_close": 739.9187622070312
+        },
+        {
+          "date": "2026-09-24",
+          "close": 741.0999755859375,
+          "adjusted_close": 739.8088989257812
+        },
+        {
+          "date": "2026-09-25",
+          "close": 744.5,
+          "adjusted_close": 743.2030029296875
+        },
+        {
+          "date": "2026-09-28",
+          "close": 736.530029296875,
+          "adjusted_close": 735.2468872070312
+        },
+        {
+          "date": "2026-09-29",
+          "close": 737.9299926757812,
+          "adjusted_close": 736.6444091796875
+        },
+        {
+          "date": "2026-09-30",
+          "close": 739.77001953125,
+          "adjusted_close": 738.4812622070312
+        },
+        {
+          "date": "2026-10-01",
+          "close": 742.030029296875,
+          "adjusted_close": 740.7373046875
+        },
+        {
+          "date": "2026-10-02",
+          "close": 749.5800170898438,
+          "adjusted_close": 748.274169921875
+        },
+        {
+          "date": "2026-10-05",
+          "close": 756.2000122070312,
+          "adjusted_close": 754.8826293945312
+        },
+        {
+          "date": "2026-10-06",
+          "close": 759.6599731445312,
+          "adjusted_close": 758.3365478515625
+        },
+        {
+          "date": "2026-10-07",
+          "close": 757.72998046875,
+          "adjusted_close": 756.409912109375
+        },
+        {
+          "date": "2026-10-08",
+          "close": 747.5800170898438,
+          "adjusted_close": 746.2776489257812
+        },
+        {
+          "date": "2026-10-09",
+          "close": 751.27001953125,
+          "adjusted_close": 749.9612426757812
+        },
+        {
+          "date": "2026-10-12",
+          "close": 746.0399780273438,
+          "adjusted_close": 744.7402954101562
+        },
+        {
+          "date": "2026-10-13",
+          "close": 743.5700073242188,
+          "adjusted_close": 742.2745971679688
+        },
+        {
+          "date": "2026-10-14",
+          "close": 728.9500122070312,
+          "adjusted_close": 727.6801147460938
+        },
+        {
+          "date": "2026-10-15",
+          "close": 728.0,
+          "adjusted_close": 726.7317504882812
+        },
+        {
+          "date": "2026-10-16",
+          "close": 709.7999877929688,
+          "adjusted_close": 708.5634155273438
+        },
+        {
+          "date": "2026-10-19",
+          "close": 718.3599853515625,
+          "adjusted_close": 717.1085205078125
+        },
+        {
+          "date": "2026-10-20",
+          "close": 717.6300048828125,
+          "adjusted_close": 716.3798217773438
+        },
+        {
+          "date": "2026-10-21",
+          "close": 725.2000122070312,
+          "adjusted_close": 723.9366455078125
+        },
+        {
+          "date": "2026-10-22",
+          "close": 704.469970703125,
+          "adjusted_close": 703.24267578125
+        },
+        {
+          "date": "2026-10-23",
+          "close": 704.4000244140625,
+          "adjusted_close": 703.1728515625
+        },
+        {
+          "date": "2026-10-26",
+          "close": 712.2000122070312,
+          "adjusted_close": 710.9592895507812
+        },
+        {
+          "date": "2026-10-27",
+          "close": 721.25,
+          "adjusted_close": 719.9934692382812
+        },
+        {
+          "date": "2026-10-28",
+          "close": 725.6099853515625,
+          "adjusted_close": 724.3458862304688
+        },
+        {
+          "date": "2026-10-29",
+          "close": 715.3400268554688,
+          "adjusted_close": 714.0938110351562
+        },
+        {
+          "date": "2026-10-30",
+          "close": 690.489990234375,
+          "adjusted_close": 689.2870483398438
+        },
+        {
+          "date": "2026-11-02",
+          "close": 681.0900268554688,
+          "adjusted_close": 679.9035034179688
+        },
+        {
+          "date": "2026-11-03",
+          "close": 685.280029296875,
+          "adjusted_close": 684.086181640625
+        },
+        {
+          "date": "2026-11-04",
+          "close": 691.9500122070312,
+          "adjusted_close": 690.7445678710938
+        },
+        {
+          "date": "2026-11-05",
+          "close": 647.0499877929688,
+          "adjusted_close": 645.9227294921875
+        },
+        {
+          "date": "2026-11-06",
+          "close": 656.0999755859375,
+          "adjusted_close": 654.9569702148438
+        },
+        {
+          "date": "2026-11-09",
+          "close": 679.3499755859375,
+          "adjusted_close": 678.1664428710938
+        },
+        {
+          "date": "2026-11-10",
+          "close": 674.760009765625,
+          "adjusted_close": 673.58447265625
+        },
+        {
+          "date": "2026-11-11",
+          "close": 690.3800048828125,
+          "adjusted_close": 689.1773071289062
+        },
+        {
+          "date": "2026-11-12",
+          "close": 688.1699829101562,
+          "adjusted_close": 686.9711303710938
+        },
+        {
+          "date": "2026-11-13",
+          "close": 679.8900146484375,
+          "adjusted_close": 678.70556640625
+        },
+        {
+          "date": "2026-11-16",
+          "close": 661.75,
+          "adjusted_close": 660.59716796875
+        },
+        {
+          "date": "2026-11-17",
+          "close": 656.9500122070312,
+          "adjusted_close": 655.8055419921875
+        },
+        {
+          "date": "2026-11-18",
+          "close": 659.510009765625,
+          "adjusted_close": 658.361083984375
+        },
+        {
+          "date": "2026-11-19",
+          "close": 645.0399780273438,
+          "adjusted_close": 643.916259765625
+        },
+        {
+          "date": "2026-11-20",
+          "close": 608.4500122070312,
+          "adjusted_close": 607.3900146484375
+        },
+        {
+          "date": "2026-11-23",
+          "close": 651.030029296875,
+          "adjusted_close": 649.8958740234375
+        },
+        {
+          "date": "2026-11-24",
+          "close": 638.0999755859375,
+          "adjusted_close": 636.9883422851562
+        },
+        {
+          "date": "2026-11-25",
+          "close": 633.9299926757812,
+          "adjusted_close": 632.8256225585938
+        },
+        {
+          "date": "2026-11-27",
+          "close": 650.989990234375,
+          "adjusted_close": 649.8558959960938
+        },
+        {
+          "date": "2026-11-30",
+          "close": 658.1500244140625,
+          "adjusted_close": 657.00341796875
+        },
+        {
+          "date": "2026-12-01",
+          "close": 670.010009765625,
+          "adjusted_close": 668.8427734375
+        },
+        {
+          "date": "2026-12-02",
+          "close": 666.260009765625,
+          "adjusted_close": 665.0993041992188
+        },
+        {
+          "date": "2026-12-03",
+          "close": 672.1599731445312,
+          "adjusted_close": 670.989013671875
+        },
+        {
+          "date": "2026-12-04",
+          "close": 654.4099731445312,
+          "adjusted_close": 653.2698974609375
+        },
+        {
+          "date": "2026-12-07",
+          "close": 644.1599731445312,
+          "adjusted_close": 643.0377807617188
+        },
+        {
+          "date": "2026-12-08",
+          "close": 649.72998046875,
+          "adjusted_close": 648.5980834960938
+        },
+        {
+          "date": "2026-12-09",
+          "close": 653.6900024414062,
+          "adjusted_close": 652.5512084960938
+        },
+        {
+          "date": "2026-12-10",
+          "close": 632.5999755859375,
+          "adjusted_close": 631.4979248046875
+        },
+        {
+          "date": "2026-12-11",
+          "close": 640.5700073242188,
+          "adjusted_close": 639.4540405273438
+        },
+        {
+          "date": "2026-12-14",
+          "close": 631.7999877929688,
+          "adjusted_close": 630.6993408203125
+        },
+        {
+          "date": "2026-12-15",
+          "close": 626.530029296875,
+          "adjusted_close": 625.4385375976562
+        },
+        {
+          "date": "2026-12-16",
+          "close": 638.9400024414062,
+          "adjusted_close": 637.826904296875
+        },
+        {
+          "date": "2026-12-17",
+          "close": 667.3900146484375,
+          "adjusted_close": 666.2273559570312
+        },
+        {
+          "date": "2026-12-18",
+          "close": 677.9000244140625,
+          "adjusted_close": 676.7190551757812
+        },
+        {
+          "date": "2026-12-21",
+          "close": 677.989990234375,
+          "adjusted_close": 677.989990234375
+        },
+        {
+          "date": "2026-12-22",
+          "close": 669.1900024414062,
+          "adjusted_close": 669.1900024414062
+        },
+        {
+          "date": "2026-12-23",
+          "close": 677.260009765625,
+          "adjusted_close": 677.260009765625
+        },
+        {
+          "date": "2026-12-24",
+          "close": 680.8400268554688,
+          "adjusted_close": 680.8400268554688
+        }
+      ]
+    }
+  },
+  "generated_at_utc": "2026-12-26T03:15:51.718052+00:00",
+  "data_sources": {
+    "SPY": {
+      "source": "Yahoo Finance chart API / query1.finance.yahoo.com",
+      "first": "1999-03-10",
+      "last": "2026-12-24",
+      "rows": 6993,
+      "tls_verification": true
+    },
+    "QQQ": {
+      "source": "Yahoo Finance chart API / query1.finance.yahoo.com",
+      "first": "1999-03-10",
+      "last": "2026-12-24",
+      "rows": 6993,
+      "tls_verification": true
+    },
+    "DGS1": {
+      "source": "US Treasury 1-year par yield curve",
+      "first": "1999-03-10",
+      "last": "2026-12-24",
+      "last_valid": "2026-12-24",
+      "rows": 6955,
+      "fallback_used": false,
+      "fallback_level": 0,
+      "rate_series": "US Treasury 1-year CMT"
+    }
+  },
+  "production_validation": {
+    "status": "PASSED",
+    "config_sha256": "23716df62977b2d4a89830ed6958b3637bc6dc6d77f318bd3ec8a398eb9c1131",
+    "checkpoint_end": "2026-10-29",
+    "errors": []
+  }
+}
